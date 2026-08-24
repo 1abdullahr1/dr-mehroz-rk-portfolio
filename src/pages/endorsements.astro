@@ -1,0 +1,209 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+import CtaSection from "@components/blocks/CtaSection.astro";
+import { withBase } from "@/lib/urls";
+
+const fullEndorsements = [
+	{
+		name: "Shahbaz RK",
+		role: "Country Manager - Center For Career Advancement And Research (CCAR - Global Pvt. Ltd.)",
+		company: "CEO @ Marco Grande Administrative Business Consultants & Products Pvt. Ltd Islamabad",
+		category: "Executive & Corporate Governance",
+		badge: "Organizational Leadership",
+		quote: "Dr. Mehroz RK combines exceptional medical competence with high-integrity corporate leadership. His strategic direction of CCAR Global has established transparent, rigorous, and high-standard pathways for hundreds of scholars moving to China. His commitment to operational compliance and student welfare sets a high benchmark in cross-border education.",
+	},
+	{
+		name: "Will Harper TEFL",
+		role: "Coordinator at English Tutors International",
+		company: "International English Education & Teacher Placement (3,000+ Connections)",
+		category: "Teaching & International Recruitment",
+		badge: "Teaching & Placement Endorsement",
+		quote: "Endorsed for teaching recruitment, academic talent coordination, and educational facilitation across China. Dr. Mehroz maintains strict verification standards, ensuring that partner schools receive highly qualified, dedicated, and legally compliant educators.",
+	},
+	{
+		name: "Dr. Shamim Ara",
+		role: "Senior Medical Officer",
+		company: "Hospital Clinical Services & Healthcare Administration",
+		category: "Clinical Medicine & Surgery",
+		badge: "Medical Practice Endorsement",
+		quote: "An exemplary medical professional whose clinical discipline and dedication to surgical practice reflect genuine medical excellence. His surgical foundation, patient management ethics, and diagnostic clarity make him an asset to both the surgical operating theater and academic research.",
+	},
+	{
+		name: "Shahid Khan",
+		role: "SAP Basis Architect",
+		company: "Microsoft Corporation",
+		category: "Enterprise Systems & Strategy",
+		badge: "Strategic Excellence",
+		quote: "Dr. Mehroz demonstrates exemplary organizational rigor, process integrity, and international project execution. His cross-border advisory initiatives are managed with corporate-grade precision and verifiable accountability.",
+	},
+	{
+		name: "Tahir Jamal",
+		role: "Lead SAP Security Analyst",
+		company: "Zekelman Industries",
+		category: "Institutional Infrastructure",
+		badge: "Process Integrity",
+		quote: "A dependable and forward-thinking director. Dr. Mehroz's ability to coordinate complex cross-border logistics between China and international institutions is admirable, always prioritizing transparency.",
+	},
+	{
+		name: "Abrar Rasheed",
+		role: "SAP Certified S/4 HANA FICO Consultant",
+		company: "Enterprise Financial Architecture & Systems Consulting",
+		category: "Operational Standards",
+		badge: "Advisory Reliability",
+		quote: "Dr. Mehroz upholds meticulous operational standards and transparent advisory models across all CCAR educational, recruitment, and professional programs.",
+	},
+];
+---
+
+<Layout
+	title="Professional Endorsements & Peer Network | Dr. Mehroz RK"
+	description="Verified endorsements and peer recommendations for Dr. Mehroz RK from senior medical officers, international education directors, and multinational corporate executives."
+>
+	<Section background="white">
+		<div class="page-intro">
+			<span class="eyebrow">VERIFIED PEER NETWORK</span>
+			<h1>Professional Endorsements & Recommendations</h1>
+			<p class="subtitle">
+				A distinguished network of clinical consultants, educational directors, and global enterprise leaders endorsing Dr. Mehroz RK for surgical acumen, executive directorship, and cross-border integrity.
+			</p>
+		</div>
+	</Section>
+
+	<Section background="bg-1" eyebrow="PEER RECOGNITION" title="Recommendations from Senior Colleagues & Executives">
+		<div class="endorsements-list">
+			{
+				fullEndorsements.map((item) => (
+					<div class="endorsement-full-card card">
+						<div class="card-meta-top">
+							<span class="badge-tag">{item.badge}</span>
+							<span class="category-text">{item.category}</span>
+						</div>
+
+						<div class="endorser-profile">
+							<div class="endorser-avatar-crest">
+								<Icon name="user-check" size="24" />
+							</div>
+							<div>
+								<h3>{item.name}</h3>
+								<p class="endorser-title">{item.role}</p>
+								<p class="endorser-org">{item.company}</p>
+							</div>
+						</div>
+
+						<div class="quote-container">
+							<p class="quote-text">“{item.quote}”</p>
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</Section>
+
+	<CtaSection />
+</Layout>
+
+<style>
+	.page-intro {
+		max-width: 82rem;
+		margin-inline: auto;
+		text-align: center;
+
+		h1 {
+			font-size: clamp(3rem, 1.4rem + 3vw, 4.4rem);
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		.subtitle {
+			margin-inline: auto;
+		}
+	}
+
+	.endorsements-list {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 900px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.endorsement-full-card {
+		padding: 3.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		background-color: #ffffff;
+	}
+
+	.card-meta-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.category-text {
+		font-size: 1.25rem;
+		font-weight: 600;
+		color: var(--color-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	.endorser-profile {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.6rem;
+
+		h3 {
+			font-size: 2rem;
+			color: var(--color-title);
+		}
+	}
+
+	.endorser-avatar-crest {
+		display: inline-flex;
+		width: 5rem;
+		height: 5rem;
+		border-radius: 1.4rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.endorser-title {
+		font-size: 1.4rem;
+		font-weight: 600;
+		color: var(--color-primary-dark);
+		line-height: 1.35;
+		margin-top: 0.2rem;
+	}
+
+	.endorser-org {
+		font-size: 1.3rem;
+		color: var(--color-muted);
+		line-height: 1.4;
+		margin-top: 0.2rem;
+	}
+
+	.quote-container {
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--color-card-border);
+		margin-top: auto;
+	}
+
+	.quote-text {
+		font-size: 1.55rem;
+		line-height: 1.72;
+		color: var(--color-text);
+		font-style: normal;
+	}
+</style>

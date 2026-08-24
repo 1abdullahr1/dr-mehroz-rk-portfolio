@@ -1,0 +1,40 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import ContactSection from "@components/blocks/ContactSection.astro";
+---
+
+<Layout
+	title="Contact Dr. Mehroz RK | Consultation & Admissions Inquiries"
+	description="Direct contact details, WhatsApp (+92 314 9294949), WeChat (860167561), and inquiry form for Dr. Mehroz RK and CCAR Global."
+>
+	<Section background="white">
+		<div class="page-intro">
+			<span class="eyebrow">DIRECT COMMUNICATION</span>
+			<h1>Get in Touch with Dr. Mehroz RK</h1>
+			<p class="subtitle">
+				Whether you are an aspiring medical scholar seeking admission to top Chinese universities, an English teacher applying for certified TEFL placement in China, or an institution proposing cross-border collaboration, our desk is ready to assist.
+			</p>
+		</div>
+	</Section>
+
+	<ContactSection />
+</Layout>
+
+<style>
+	.page-intro {
+		max-width: 82rem;
+		margin-inline: auto;
+		text-align: center;
+
+		h1 {
+			font-size: clamp(3rem, 1.4rem + 3vw, 4.4rem);
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		.subtitle {
+			margin-inline: auto;
+		}
+	}
+</style>

@@ -1,0 +1,185 @@
+---
+import { withBase } from "@/lib/urls";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section id="medical" background="white" eyebrow="CLINICAL EXPERTISE & SURGERY" title="Surgical Training, Clinical Practice & USMLE Pathway" subtitle="Rooted in rigorous medical science, surgical dexterity, and continuous clinical development.">
+	<div class="medical-grid">
+		<div class="medical-card card card--interactive">
+			<div class="card-icon">
+				<Icon name="hospital" size="26" />
+			</div>
+			<h4>1-Year Hospital Surgical Practice</h4>
+			<p>
+				One full year of immersive hospital-based surgical residency, covering acute surgical intake, operating room assistance, sterile technique mastery, pre-operative patient optimization, and critical post-surgical recovery monitoring.
+			</p>
+			<ul class="spec-list">
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Operative room workflow & emergency surgical triage</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Wound debridement, suturing, and surgical dressing</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Post-operative complication surveillance & ICU handoffs</span>
+				</li>
+			</ul>
+		</div>
+
+		<div class="medical-card card card--interactive">
+			<div class="card-icon">
+				<Icon name="graduation-cap" size="26" />
+			</div>
+			<h4>MS in General Surgery (Jilin University)</h4>
+			<p>
+				Pursuing advanced Master of Surgery credentials at Jilin University Medical School (Changchun, China). The program encompasses advanced gastrointestinal surgery, oncological surgery fundamentals, laparoscopic techniques, and clinical research.
+			</p>
+			<ul class="spec-list">
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Advanced surgical pathology & surgical anatomy</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Minimally invasive and laparoscopic procedural principles</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Academic literature review and evidence-based surgery</span>
+				</li>
+			</ul>
+		</div>
+
+		<div class="medical-card card card--interactive">
+			<div class="card-icon">
+				<Icon name="shield-check" size="26" />
+			</div>
+			<h4>USMLE Licensure Preparation</h4>
+			<p>
+				Active preparation for the United States Medical Licensing Examination (USMLE Steps), adhering strictly to First Aid, UWorld, NBME practice standards, and international medical graduate (IMG) clinical benchmarks.
+			</p>
+			<ul class="spec-list">
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>High-yield clinical organ systems & pathophysiology</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Pharmacology, microbiology, and medical genetics</span>
+				</li>
+				<li>
+					<Icon name="check" size="14" class="check-icon" />
+					<span>Medical ethics, biostatistics, and diagnostic reasoning</span>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="medical-cta-row">
+		<div class="medical-cta-box">
+			<div class="cta-box-text">
+				<h3>Medical Student & Clinical Graduate Mentorship</h3>
+				<p>Dr. Mehroz RK offers structured orientation for international medical graduates entering Chinese universities for MBBS or Master's degrees, and those aiming for USMLE/international licensing exams.</p>
+			</div>
+			<Button href={withBase("/contact")} color="primary" variant="solid">
+				<span>Consult with Dr. Mehroz</span>
+				<Icon name="arrow-right" size="14" />
+			</Button>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.medical-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.medical-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+		padding: 3.2rem;
+
+		h4 {
+			font-size: 2rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.5rem;
+			color: var(--color-text);
+			line-height: 1.65;
+		}
+	}
+
+	.spec-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin-top: auto;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-card-border);
+
+		li {
+			display: flex;
+			align-items: flex-start;
+			gap: 1rem;
+			font-size: 1.4rem;
+			color: var(--color-title);
+			font-weight: 500;
+			line-height: 1.4;
+
+			:global(.check-icon) {
+				color: var(--color-primary);
+				margin-top: 0.2rem;
+				flex-shrink: 0;
+			}
+		}
+	}
+
+	.medical-cta-row {
+		margin-top: 4rem;
+	}
+
+	.medical-cta-box {
+		padding: 3.2rem 4rem;
+		background-color: var(--color-primary-alpha);
+		border: 1px solid rgba(29, 84, 199, 0.2);
+		border-radius: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3rem;
+
+		@media screen and (max-width: 900px) {
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 2.4rem;
+		}
+	}
+
+	.cta-box-text {
+		h3 {
+			font-size: 2rem;
+			color: var(--color-title);
+			margin-bottom: 0.6rem;
+		}
+
+		p {
+			font-size: 1.5rem;
+			color: var(--color-text);
+			max-width: 70rem;
+		}
+	}
+</style>

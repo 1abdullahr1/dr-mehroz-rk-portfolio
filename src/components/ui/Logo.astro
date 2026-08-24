@@ -1,0 +1,58 @@
+---
+import siteConfig from "../../siteConfig";
+import Icon from "./Icon.astro";
+---
+
+<a href="/" class="brand-logo" aria-label="Dr. Mehroz RK Homepage">
+	<span class="logo-crest">
+		<Icon name="logo-crest" size="28" />
+	</span>
+	<div class="logo-text">
+		<span class="logo-name">{siteConfig.name}</span>
+		<span class="logo-sub">MBBS · MS Surgery | CCAR Global</span>
+	</div>
+</a>
+
+<style>
+	.brand-logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 1.2rem;
+		text-decoration: none;
+		color: var(--color-title);
+		font-family: var(--font-jakarta);
+		transition: opacity 0.2s ease;
+
+		&:hover {
+			opacity: 0.9;
+		}
+	}
+
+	.logo-crest {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		color: var(--color-primary);
+	}
+
+	.logo-text {
+		display: flex;
+		flex-direction: column;
+		line-height: 1.2;
+	}
+
+	.logo-name {
+		font-size: 2rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--color-title);
+	}
+
+	.logo-sub {
+		font-size: 1.15rem;
+		font-weight: 600;
+		color: var(--color-primary);
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+</style>

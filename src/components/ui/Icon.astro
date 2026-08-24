@@ -1,0 +1,171 @@
+---
+export interface Props {
+	name: string;
+	class?: string;
+	size?: number | string;
+}
+
+const { name, class: className = "", size = "1em" } = Astro.props;
+---
+
+{name === "stethoscope" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+		<path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+		<circle cx="20" cy="10" r="2"/>
+	</svg>
+)}
+
+{name === "graduation-cap" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+		<path d="M22 10v6"/>
+		<path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+	</svg>
+)}
+
+{name === "hospital" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 6v4"/>
+		<path d="M14 8h-4"/>
+		<path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18Z"/>
+		<path d="M18 22H6"/>
+		<path d="M10 22v-4a2 2 0 0 1 4 0v4"/>
+	</svg>
+)}
+
+{name === "shield-check" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+		<path d="m9 12 2 2 4-4"/>
+	</svg>
+)}
+
+{name === "globe" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="12" cy="12" r="10"/>
+		<path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+		<path d="M2 12h20"/>
+	</svg>
+)}
+
+{name === "briefcase" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+		<rect width="20" height="14" x="2" y="6" rx="2"/>
+	</svg>
+)}
+
+{name === "book-open" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 7v14"/>
+		<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+	</svg>
+)}
+
+{name === "phone" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+	</svg>
+)}
+
+{name === "mail" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect width="20" height="16" x="2" y="4" rx="2"/>
+		<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+	</svg>
+)}
+
+{name === "map-pin" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+		<circle cx="12" cy="10" r="3"/>
+	</svg>
+)}
+
+{name === "linkedin" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+		<rect width="4" height="12" x="2" y="9"/>
+		<circle cx="4" cy="4" r="2"/>
+	</svg>
+)}
+
+{name === "whatsapp" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+		<path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+	</svg>
+)}
+
+{name === "wechat" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M8.5 14c-4.14 0-7.5-2.91-7.5-6.5S4.36 1 8.5 1s7.5 2.91 7.5 6.5c0 .76-.14 1.49-.41 2.16L17 12l-2.61-.87C13.06 12.9 10.89 14 8.5 14z"/>
+		<path d="M15.5 12c.16.01.33.01.5.01 3.59 0 6.5-2.24 6.5-5 0-.17-.02-.33-.05-.5C23.23 7.6 24 9.17 24 10.9c0 1.25-.56 2.38-1.47 3.23L23 17l-2.45-.82c-.89.47-1.92.73-3.05.73-1.6 0-3.05-.53-4.16-1.42.75-.43 1.39-.99 1.88-1.65.25.1.51.16.78.16z"/>
+		<circle cx="6.5" cy="6.5" r=".75" fill="currentColor"/>
+		<circle cx="10.5" cy="6.5" r=".75" fill="currentColor"/>
+		<circle cx="15.5" cy="10" r=".6" fill="currentColor"/>
+		<circle cx="18.5" cy="10" r=".6" fill="currentColor"/>
+	</svg>
+)}
+
+{name === "arrow-right" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M5 12h14"/>
+		<path d="m12 5 7 7-7 7"/>
+	</svg>
+)}
+
+{name === "award" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.735.534L12 19.5l-4.257 2.45a.5.5 0 0 1-.735-.534l1.515-8.526"/>
+		<circle cx="12" cy="8" r="6"/>
+	</svg>
+)}
+
+{name === "user-check" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+		<circle cx="9" cy="7" r="4"/>
+		<path d="m16 11 2 2 4-4"/>
+	</svg>
+)}
+
+{name === "users" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+		<circle cx="9" cy="7" r="4"/>
+		<path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+		<path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+	</svg>
+)}
+
+{name === "check" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 6 9 17l-5-5"/>
+	</svg>
+)}
+
+{name === "chevron-right" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m9 18 6-6-6-6"/>
+	</svg>
+)}
+
+{name === "file-text" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+		<path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+		<path d="M10 9H8"/>
+		<path d="M16 13H8"/>
+		<path d="M16 17H8"/>
+	</svg>
+)}
+
+{name === "logo-crest" && (
+	<svg class={className} width={size} height={size} viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="3" y="3" width="26" height="26" rx="6" fill="var(--color-primary-alpha)" stroke="var(--color-primary)"/>
+		<path d="M16 8v16" stroke="var(--color-primary)" stroke-width="2.5"/>
+		<path d="M8 16h16" stroke="var(--color-primary)" stroke-width="2.5"/>
+	</svg>
+)}

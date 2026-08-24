@@ -1,0 +1,257 @@
+---
+import { withBase } from "@/lib/urls";
+import siteConfig from "../../siteConfig";
+import Container from "@ui/Container.astro";
+import Logo from "@ui/Logo.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<footer class="footer">
+	<Container type="footer">
+		<div class="footer-col footer-col--brand">
+			<Logo />
+			<p class="footer-desc">
+				Official portal of Dr. Mehroz RK — General Surgery resident scholar at Jilin University, MBBS graduate, and Director of CCAR Global, facilitating verified university admissions and premier TEFL/TESOL placements across China.
+			</p>
+			<div class="footer-socials">
+				<a
+					href={siteConfig.linkedin}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="social-link"
+					aria-label="LinkedIn Profile"
+				>
+					<Icon name="linkedin" size="18" />
+				</a>
+				<a
+					href={siteConfig.whatsapp}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="social-link"
+					aria-label="WhatsApp Direct"
+				>
+					<Icon name="whatsapp" size="18" />
+				</a>
+				<a
+					href={`tel:${siteConfig.phone}`}
+					class="social-link"
+					aria-label="Phone Number"
+				>
+					<Icon name="phone" size="18" />
+				</a>
+			</div>
+		</div>
+
+		<div class="footer-col">
+			<div class="footer-heading">Portfolios & Pathways</div>
+			<ul class="footer-links">
+				{
+					siteConfig.nav.quickLinks.map((item) => (
+						<li>
+							<a href={withBase(item.url)} class="footer-link">
+								{item.text}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="footer-col">
+			<div class="footer-heading">Services & Programs</div>
+			<ul class="footer-links">
+				{
+					siteConfig.nav.services.map((item) => (
+						<li>
+							<a href={withBase(item.url)} class="footer-link">
+								{item.text}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<div class="footer-col">
+			<div class="footer-heading">Direct Contact & Locations</div>
+			<div class="footer-contact-list">
+				<div class="contact-entry">
+					<Icon name="phone" size="16" class="entry-icon" />
+					<a href={`tel:${siteConfig.phone}`}>{siteConfig.phoneFormatted}</a>
+				</div>
+				<div class="contact-entry">
+					<Icon name="wechat" size="16" class="entry-icon" />
+					<span>WeChat: <strong>{siteConfig.wechat}</strong></span>
+				</div>
+				<div class="contact-entry">
+					<Icon name="map-pin" size="16" class="entry-icon" />
+					<span>{siteConfig.address}</span>
+				</div>
+			</div>
+		</div>
+	</Container>
+
+	<div class="footer-bottom">
+		<Container>
+			<div class="footer-bottom-inner">
+				<p>{siteConfig.copyright}</p>
+				<div class="footer-bottom-badges">
+					<span>Jilin University, China</span>
+					<span>•</span>
+					<span>Director CCAR Global</span>
+					<span>•</span>
+					<span>MBBS & MS Surgery Candidate</span>
+				</div>
+			</div>
+		</Container>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		padding-top: 8rem;
+		background-color: #f8fafc;
+		border-top: 1px solid var(--color-card-border);
+		margin-top: auto;
+	}
+
+	.footer-col {
+		flex: 1 1 20rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+
+		&.footer-col--brand {
+			flex: 1.4 1 30rem;
+		}
+	}
+
+	.footer-desc {
+		font-size: 1.45rem;
+		line-height: 1.65;
+		color: var(--color-muted);
+		max-width: 36rem;
+	}
+
+	.footer-heading {
+		color: var(--color-title);
+		font-family: var(--font-jakarta);
+		font-size: 1.6rem;
+		font-weight: 700;
+		letter-spacing: -0.01em;
+	}
+
+	.footer-links {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+	}
+
+	.footer-link {
+		color: var(--color-text);
+		font-size: 1.45rem;
+		text-decoration: none;
+		transition: color 0.2s ease;
+
+		&:hover {
+			color: var(--color-primary);
+		}
+	}
+
+	.footer-contact-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+		font-size: 1.4rem;
+		color: var(--color-text);
+
+		a {
+			color: var(--color-text);
+			text-decoration: none;
+			font-weight: 600;
+
+			&:hover {
+				color: var(--color-primary);
+			}
+		}
+
+		strong {
+			color: var(--color-title);
+		}
+	}
+
+	.contact-entry {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		line-height: 1.5;
+
+		:global(.entry-icon) {
+			color: var(--color-primary);
+			margin-top: 0.2rem;
+			flex-shrink: 0;
+		}
+	}
+
+	.footer-socials {
+		display: flex;
+		gap: 1.2rem;
+		margin-top: 0.5rem;
+	}
+
+	.social-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 3.8rem;
+		height: 3.8rem;
+		border-radius: 50%;
+		background-color: var(--color-white);
+		border: 1px solid var(--color-card-border);
+		color: var(--color-primary);
+		text-decoration: none;
+		transition: all 0.2s ease;
+
+		&:hover {
+			background-color: var(--color-primary);
+			color: var(--color-white);
+			border-color: var(--color-primary);
+		}
+	}
+
+	.footer-bottom {
+		margin-top: 6rem;
+		padding-block: 2.4rem;
+		border-top: 1px solid var(--color-card-border);
+		background-color: #ffffff;
+		font-size: 1.35rem;
+		color: var(--color-muted);
+	}
+
+	.footer-bottom-inner {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.6rem;
+
+		@media screen and (max-width: 768px) {
+			flex-direction: column;
+			text-align: center;
+		}
+	}
+
+	.footer-bottom-badges {
+		display: flex;
+		gap: 0.8rem;
+		align-items: center;
+		font-size: 1.25rem;
+		font-weight: 500;
+		color: var(--color-title);
+
+		@media screen and (max-width: 640px) {
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+	}
+</style>

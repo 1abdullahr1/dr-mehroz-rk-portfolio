@@ -1,0 +1,83 @@
+---
+import Container from "./Container.astro";
+import SectionHeader from "./SectionHeader.astro";
+
+export interface Props {
+	id?: string;
+	class?: string;
+	background?: "white" | "bg-1" | "bg-2" | "primary" | "tint";
+	container?: "default" | "flex" | "flex-column";
+	eyebrow?: string;
+	title?: string;
+	subtitle?: string;
+	headingLevel?: 1 | 2 | 3 | 4;
+	centeredHeader?: boolean;
+}
+
+const {
+	id,
+	class: className = "",
+	background = "white",
+	container = "default",
+	eyebrow,
+	title,
+	subtitle,
+	headingLevel = 2,
+	centeredHeader = true,
+} = Astro.props;
+
+const classes = ["section", className, `section--${background}`]
+	.filter(Boolean)
+	.join(" ");
+---
+
+<section id={id} class={classes}>
+	<Container type={container}>
+		{(eyebrow || title || subtitle) && (
+			<SectionHeader
+				eyebrow={eyebrow}
+				title={title}
+				subtitle={subtitle}
+				level={headingLevel}
+				centered={centeredHeader}
+			/>
+		)}
+		<slot />
+	</Container>
+</section>
+
+<style>
+	.section {
+		padding-block: var(--section-padding-block);
+		position: relative;
+
+		&.section--white {
+			background-color: var(--color-white);
+		}
+
+		&.section--bg-1 {
+			background-color: #f8fafc;
+			border-top: 1px solid var(--color-card-border);
+			border-bottom: 1px solid var(--color-card-border);
+		}
+
+		&.section--bg-2 {
+			background-color: #f0f5ff;
+			border-top: 1px solid #d8e5fc;
+			border-bottom: 1px solid #d8e5fc;
+		}
+
+		&.section--tint {
+			background-color: #fafbfc;
+		}
+
+		&.section--primary {
+			background-color: var(--color-primary);
+			color: var(--color-white);
+
+			h1, h2, h3, h4, p {
+				color: var(--color-white);
+			}
+		}
+	}
+</style>

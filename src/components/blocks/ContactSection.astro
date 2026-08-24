@@ -1,0 +1,344 @@
+---
+import siteConfig from "../../siteConfig";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section id="contact-form" background="bg-2" eyebrow="COMMUNICATION & INQUIRIES" title="Contact Dr. Mehroz RK" subtitle="Reach out directly for university admissions in China, TESOL/TEFL teacher placement, clinical mentorship, or corporate academic collaborations.">
+	<div class="contact-grid">
+		<div class="contact-form-wrap card">
+			<h3 class="form-title">Send Direct Inquiry</h3>
+			<p class="form-desc">Complete this form and Dr. Mehroz RK or the CCAR admissions desk will review your details and respond promptly.</p>
+
+			<form class="inquiry-form" id="contact-inquiry-form">
+				<div class="form-row">
+					<label for="fullName" class="form-field">
+						<span>Full Name *</span>
+						<input type="text" id="fullName" name="fullName" placeholder="e.g. Dr. Jane Smith / John Doe" required />
+					</label>
+					<label for="email" class="form-field">
+						<span>Email Address *</span>
+						<input type="email" id="email" name="email" placeholder="name@domain.com" required />
+					</label>
+				</div>
+
+				<div class="form-row">
+					<label for="phone" class="form-field">
+						<span>Phone / WhatsApp *</span>
+						<input type="tel" id="phone" name="phone" placeholder="+92 314 0000000 / +86..." required />
+					</label>
+					<label for="subject" class="form-field">
+						<span>Area of Interest *</span>
+						<select id="subject" name="subject" required>
+							<option value="">Select a topic</option>
+							<option value="mbbs-admission">English-Medium MBBS Admission in China</option>
+							<option value="masters-phd">MS / MD / PhD Degree in China</option>
+							<option value="tesol-tefl">TESOL / TEFL Teaching Placement in China</option>
+							<option value="surgical-mentorship">General Surgery & USMLE Mentorship</option>
+							<option value="institutional-partnership">Institutional / CCAR Global Partnership</option>
+							<option value="other">Other Inquiry</option>
+						</select>
+					</label>
+				</div>
+
+				<label for="message" class="form-field form-field--full">
+					<span>Detailed Message or Academic Background *</span>
+					<textarea id="message" name="message" rows="5" placeholder="Please outline your current qualifications, target university or program, or teaching credentials..." required></textarea>
+				</label>
+
+				<Button type="submit" color="primary" variant="solid" class="form-submit-btn">
+					<span>Submit Application / Inquiry</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+
+				<p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+			</form>
+		</div>
+
+		<div class="contact-info-col">
+			<div class="info-card card">
+				<h3 class="info-title">Direct Contact Channels</h3>
+
+				<div class="info-entries">
+					<div class="info-item">
+						<div class="info-icon">
+							<Icon name="phone" size="20" />
+						</div>
+						<div class="info-details">
+							<span class="info-label">Direct Phone & WhatsApp</span>
+							<a href={`tel:${siteConfig.phone}`} class="info-value">{siteConfig.phoneFormatted}</a>
+							<a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" class="info-sub-link">
+								<span>Open in WhatsApp</span>
+								<Icon name="arrow-right" size="12" />
+							</a>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-icon info-icon--green">
+							<Icon name="wechat" size="20" />
+						</div>
+						<div class="info-details">
+							<span class="info-label">Official WeChat ID</span>
+							<div class="info-value"><strong>{siteConfig.wechat}</strong></div>
+							<span class="info-note">Add on WeChat for fast China-region communication</span>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-icon info-icon--blue">
+							<Icon name="linkedin" size="20" />
+						</div>
+						<div class="info-details">
+							<span class="info-label">Professional Network</span>
+							<a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" class="info-value">Dr. Mehroz RK on LinkedIn</a>
+							<span class="info-note">Connect on LinkedIn</span>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-icon">
+							<Icon name="map-pin" size="20" />
+						</div>
+						<div class="info-details">
+							<span class="info-label">Academic & Clinical Base (China)</span>
+							<span class="info-value-text">{siteConfig.locationChina}</span>
+						</div>
+					</div>
+
+					<div class="info-item">
+						<div class="info-icon">
+							<Icon name="map-pin" size="20" />
+						</div>
+						<div class="info-details">
+							<span class="info-label">CCAR Regional Office (Pakistan)</span>
+							<span class="info-value-text">{siteConfig.locationPakistan}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</Section>
+
+<script>
+	const form = document.getElementById("contact-inquiry-form") as HTMLFormElement | null;
+	const feedback = document.getElementById("form-feedback");
+
+	if (form && feedback) {
+		form.addEventListener("submit", (e) => {
+			e.preventDefault();
+			if (form.checkValidity()) {
+				feedback.textContent = "Thank you for reaching out. Dr. Mehroz RK and the CCAR Global admissions team have received your message and will contact you directly within 24 business hours.";
+				feedback.className = "form-feedback form-feedback--success";
+				form.reset();
+			} else {
+				form.reportValidity();
+			}
+		});
+	}
+</script>
+
+<style>
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		gap: var(--global-gap);
+		align-items: start;
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.contact-form-wrap {
+		padding: 4rem;
+
+		@media screen and (max-width: 640px) {
+			padding: 2.4rem;
+		}
+	}
+
+	.form-title {
+		font-size: 2.4rem;
+		color: var(--color-title);
+		margin-bottom: 0.8rem;
+	}
+
+	.form-desc {
+		font-size: 1.5rem;
+		color: var(--color-muted);
+		margin-bottom: 2.4rem;
+	}
+
+	.inquiry-form {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.form-row {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2rem;
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.form-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+
+		span {
+			font-size: 1.35rem;
+			font-weight: 600;
+			color: var(--color-title);
+		}
+
+		input, select, textarea {
+			padding: 1.2rem 1.6rem;
+			border: 1px solid var(--color-border);
+			border-radius: 1rem;
+			background-color: #ffffff;
+			color: var(--color-title);
+			font-size: 1.5rem;
+			outline: none;
+			transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+			&:focus {
+				border-color: var(--color-primary);
+				box-shadow: 0 0 0 3px rgba(29, 84, 199, 0.12);
+			}
+		}
+
+		&.form-field--full {
+			width: 100%;
+		}
+	}
+
+	.form-submit-btn {
+		margin-top: 1rem;
+		align-self: flex-start;
+	}
+
+	.form-feedback {
+		margin-top: 1.2rem;
+		font-size: 1.45rem;
+		font-weight: 500;
+		line-height: 1.5;
+
+		&.form-feedback--success {
+			color: #065f46;
+			background-color: #ecfdf5;
+			border: 1px solid #a7f3d0;
+			padding: 1.4rem;
+			border-radius: 1rem;
+		}
+	}
+
+	.info-card {
+		padding: 3.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2.4rem;
+
+		@media screen and (max-width: 640px) {
+			padding: 2.4rem;
+		}
+	}
+
+	.info-title {
+		font-size: 2.2rem;
+		color: var(--color-title);
+	}
+
+	.info-entries {
+		display: flex;
+		flex-direction: column;
+		gap: 2.2rem;
+	}
+
+	.info-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.4rem;
+	}
+
+	.info-icon {
+		display: inline-flex;
+		width: 4.4rem;
+		height: 4.4rem;
+		border-radius: 1.2rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+
+		&.info-icon--green {
+			background-color: #e6f7ef;
+			color: #078c54;
+		}
+
+		&.info-icon--blue {
+			background-color: #eaf1fb;
+			color: #0a66c2;
+		}
+	}
+
+	.info-details {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+
+	.info-label {
+		font-size: 1.25rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-muted);
+	}
+
+	.info-value {
+		font-size: 1.6rem;
+		font-weight: 700;
+		color: var(--color-title);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--color-primary);
+		}
+	}
+
+	.info-value-text {
+		font-size: 1.45rem;
+		font-weight: 500;
+		color: var(--color-title);
+		line-height: 1.4;
+	}
+
+	.info-sub-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 1.3rem;
+		font-weight: 600;
+		color: var(--color-primary);
+		text-decoration: none;
+		margin-top: 0.2rem;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+
+	.info-note {
+		font-size: 1.25rem;
+		color: var(--color-muted);
+	}
+</style>

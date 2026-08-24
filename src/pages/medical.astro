@@ -1,0 +1,314 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+import CtaSection from "@components/blocks/CtaSection.astro";
+import { withBase } from "@/lib/urls";
+---
+
+<Layout
+	title="Medical & Surgical Profile | Dr. Mehroz RK (MS Surgery, Jilin University)"
+	description="Explore the surgical qualifications, hospital clinical training, Jilin University MS General Surgery studies, and USMLE preparation of Dr. Mehroz RK."
+>
+	<Section background="white">
+		<div class="page-intro">
+			<span class="eyebrow">CLINICAL & ACADEMIC DOSSIER</span>
+			<h1>General Surgery, Clinical Training & Medical Education</h1>
+			<p class="subtitle">
+				A comprehensive overview of Dr. Mehroz RK's surgical background, hospital residency practice, ongoing postgraduate surgery research at Jilin University, and international medical licensure preparation.
+			</p>
+		</div>
+	</Section>
+
+	<Section background="bg-1" eyebrow="HOSPITAL PRACTICE" title="1-Year Hospital Clinical Surgical Residency">
+		<div class="two-col-grid">
+			<div class="card col-card">
+				<div class="card-icon">
+					<Icon name="hospital" size="26" />
+				</div>
+				<h3>Surgical Ward & Inpatient Management</h3>
+				<p>
+					During his post-MBBS hospital surgical residency, Dr. Mehroz RK managed inpatient surgical floors, performing comprehensive preoperative evaluations, risk assessments, fluid and electrolyte management, and emergency response.
+				</p>
+				<ul class="dossier-list">
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Pre-operative patient workups, surgical clearance, and informed consent.</span>
+					</li>
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Post-operative critical care monitoring, wound assessment, and drain maintenance.</span>
+					</li>
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Emergency triage of acute abdominal presentations and traumatic injuries.</span>
+					</li>
+				</ul>
+			</div>
+
+			<div class="card col-card">
+				<div class="card-icon">
+					<Icon name="stethoscope" size="26" />
+				</div>
+				<h3>Operative & Bedside Procedures</h3>
+				<p>
+					Active participation in the operating theater, assisting senior attending surgeons across general surgical procedures and independently performing essential bedside clinical techniques.
+				</p>
+				<ul class="dossier-list">
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Aseptic field preparation, draping, and sterile operative protocol enforcement.</span>
+					</li>
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Precision multilayer wound closure, subcuticular suturing, and knot tying.</span>
+					</li>
+					<li>
+						<Icon name="check" size="14" class="check-icon" />
+						<span>Abscess incision & drainage, excision of soft tissue lesions, and sterile cannulation.</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="white" eyebrow="POSTGRADUATE SCHOLARSHIP" title="Master of Surgery (General Surgery) · Jilin University">
+		<div class="jilin-overview card">
+			<div class="jilin-header">
+				<div>
+					<span class="badge-tag">Changchun, Jilin Province, China</span>
+					<h3>Advanced Surgical Residency & Academic Training</h3>
+					<p class="jilin-sub">Jilin University School of Medicine (Double First-Class National Key University)</p>
+				</div>
+				<div class="jilin-badge">
+					<span>MS General Surgery</span>
+				</div>
+			</div>
+
+			<div class="jilin-grid">
+				<div class="jilin-pillar">
+					<h4>Gastrointestinal & Abdominal Surgery</h4>
+					<p>Advanced study of gastrointestinal pathologies, hepatobiliary conditions, acute appendicitis, herniology, and bowel resections.</p>
+				</div>
+				<div class="jilin-pillar">
+					<h4>Minimally Invasive Techniques</h4>
+					<p>Theoretical and simulation training in basic and advanced laparoscopy, endoscopic principles, and modern surgical optics.</p>
+				</div>
+				<div class="jilin-pillar">
+					<h4>Surgical Oncology & Pathology</h4>
+					<p>Evidence-based oncological staging, tumor biology, surgical margin clearance, and multidisciplinary tumor board dynamics.</p>
+				</div>
+				<div class="jilin-pillar">
+					<h4>Clinical Research & Biostatistics</h4>
+					<p>Meta-analysis, clinical trial evaluation, surgical outcome reporting, and compliance with ethical international medical publications.</p>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<div id="usmle">
+		<Section background="bg-2" eyebrow="INTERNATIONAL LICENSURE" title="USMLE Examination Preparation & Standards">
+			<div class="usmle-grid">
+				<div class="usmle-card card">
+					<div class="card-icon">
+						<Icon name="shield-check" size="26" />
+					</div>
+					<h3>Comprehensive Organ Systems Mastery</h3>
+					<p>
+						Dr. Mehroz RK's USMLE preparation adheres strictly to the United States Medical Licensing Examination syllabus, integrating pathology, pathophysiology, pharmacology, immunology, and biochemistry across all human physiological systems.
+					</p>
+				</div>
+
+				<div class="usmle-card card">
+					<div class="card-icon">
+						<Icon name="book-open" size="26" />
+					</div>
+					<h3>Diagnostic Reasoning & Ethics</h3>
+					<p>
+						Deep focus on multi-step diagnostic reasoning, biostatistics interpretation, epidemiology, and United States patient-centered communication and medical jurisprudence standards.
+					</p>
+				</div>
+
+				<div class="usmle-card card">
+					<div class="card-icon">
+						<Icon name="users" size="26" />
+					</div>
+					<h3>International Medical Graduate Guidance</h3>
+					<p>
+						Mentoring fellow medical graduates and candidates on study schedules, question bank mastery (UWorld, Amboss), NBME self-assessments, and clinical elective preparation.
+					</p>
+				</div>
+			</div>
+		</Section>
+	</div>
+
+	<CtaSection />
+</Layout>
+
+<style>
+	.page-intro {
+		max-width: 80rem;
+		margin-inline: auto;
+		text-align: center;
+
+		h1 {
+			font-size: clamp(3rem, 1.4rem + 3vw, 4.4rem);
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		.subtitle {
+			margin-inline: auto;
+		}
+	}
+
+	.two-col-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 900px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.col-card {
+		padding: 3.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.8rem;
+
+		h3 {
+			font-size: 2.1rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.55rem;
+			line-height: 1.7;
+			color: var(--color-text);
+		}
+	}
+
+	.dossier-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		margin-top: auto;
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--color-card-border);
+
+		li {
+			display: flex;
+			align-items: flex-start;
+			gap: 1rem;
+			font-size: 1.45rem;
+			color: var(--color-title);
+			font-weight: 500;
+			line-height: 1.45;
+
+			:global(.check-icon) {
+				color: var(--color-primary);
+				margin-top: 0.2rem;
+				flex-shrink: 0;
+			}
+		}
+	}
+
+	.jilin-overview {
+		padding: 4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	.jilin-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 2rem;
+		flex-wrap: wrap;
+
+		h3 {
+			font-size: 2.4rem;
+			color: var(--color-title);
+			margin-top: 0.8rem;
+		}
+	}
+
+	.jilin-sub {
+		font-size: 1.55rem;
+		font-weight: 600;
+		color: var(--color-primary-dark);
+		margin-top: 0.4rem;
+	}
+
+	.jilin-badge {
+		padding: 1rem 1.8rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary-dark);
+		border-radius: 1.2rem;
+		font-family: var(--font-jakarta);
+		font-weight: 700;
+		font-size: 1.4rem;
+	}
+
+	.jilin-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2.4rem;
+
+		@media screen and (max-width: 768px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.jilin-pillar {
+		padding: 2.4rem;
+		border-radius: 1.4rem;
+		background-color: #f8fafc;
+		border: 1px solid var(--color-card-border);
+
+		h4 {
+			font-size: 1.8rem;
+			color: var(--color-title);
+			margin-bottom: 0.8rem;
+		}
+
+		p {
+			font-size: 1.45rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.usmle-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.usmle-card {
+		padding: 3.2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+		background-color: #ffffff;
+
+		h3 {
+			font-size: 1.95rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.48rem;
+			color: var(--color-text);
+			line-height: 1.65;
+		}
+	}
+</style>

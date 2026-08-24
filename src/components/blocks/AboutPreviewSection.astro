@@ -1,0 +1,102 @@
+---
+import { withBase } from "@/lib/urls";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section id="about" background="bg-1" eyebrow="ABOUT DR. MEHROZ RK" title="Clinical Dedication Meets Cross-Border Education Directorship" subtitle="A unique dual-track career combining advanced general surgery surgical training, hospital clinical care, and strategic international recruitment.">
+	<div class="about-grid">
+		<div class="about-card card">
+			<div class="card-top">
+				<div class="card-icon">
+					<Icon name="stethoscope" size="26" />
+				</div>
+				<span class="badge-tag">Clinical & Academic</span>
+			</div>
+			<h3>General Surgery & Medical Education</h3>
+			<p>
+				Dr. Mehroz RK earned his MBBS degree with a strong foundation in diagnostic and clinical medicine. He completed over one year of intensive clinical surgical hospital training, mastering surgical ward management, patient stabilization, emergency pre-op and post-op care, and assisted surgical procedures.
+			</p>
+			<p>
+				He is currently advancing his clinical mastery through a <strong>Master of Surgery (MS in General Surgery)</strong> at <strong>Jilin University</strong> in China — one of China's top National Key Universities — while concurrently preparing for the United States Medical Licensing Examination (<strong>USMLE</strong>).
+			</p>
+			<div class="card-footer-link">
+				<Button href={withBase("/medical")} variant="outline" color="primary">
+					<span>View Surgical & Medical Dossier</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+		</div>
+
+		<div class="about-card card">
+			<div class="card-top">
+				<div class="card-icon">
+					<Icon name="globe" size="26" />
+				</div>
+				<span class="badge-tag">Executive Directorship</span>
+			</div>
+			<h3>CCAR Global & International Placement</h3>
+			<p>
+				As the <strong>Director of CCAR Global</strong> (China Consultants And Recruiters Corporate Limited / Center for Career Advancement & Research), Dr. Mehroz RK leads cross-border education and recruitment operations between China, Pakistan, and international jurisdictions.
+			</p>
+			<p>
+				In institutional partnership with <strong>TongHua JiaXuan Business Information Consulting Co., Ltd.</strong> (Jilin Province) and global educational leaders, CCAR secures admissions for foreign students in Chinese medical (MBBS), engineering, and postgraduate programs, as well as orchestrating certified <strong>TESOL & TEFL teacher recruitment</strong> across accredited Chinese institutions.
+			</p>
+			<div class="card-footer-link">
+				<Button href={withBase("/ccar")} variant="outline" color="secondary">
+					<span>Explore CCAR Global Operations</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.about-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 900px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.about-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.8rem;
+		padding: 3.6rem;
+		border-radius: 2rem;
+
+		h3 {
+			font-size: 2.2rem;
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		p {
+			font-size: 1.55rem;
+			line-height: 1.7;
+			color: var(--color-text);
+
+			strong {
+				color: var(--color-title);
+				font-weight: 600;
+			}
+		}
+	}
+
+	.card-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.card-footer-link {
+		margin-top: auto;
+		padding-top: 1rem;
+	}
+</style>

@@ -1,0 +1,35 @@
+---
+export interface Props {
+	class?: string;
+	width?: "half" | "full" | "auto";
+}
+
+const { class: className = "", width = "half" } = Astro.props;
+const classes = ["column", `column--${width}`, className]
+	.filter(Boolean)
+	.join(" ");
+---
+
+<div class={classes}>
+	<slot />
+</div>
+
+<style>
+	.column {
+		flex: 1 1 50%;
+		min-width: 0;
+
+		&.column--full {
+			flex: 1 1 100%;
+		}
+
+		&.column--auto {
+			flex: 0 0 auto;
+		}
+
+		@media screen and (max-width: 1024px) {
+			flex: 1 1 100%;
+			width: 100%;
+		}
+	}
+</style>

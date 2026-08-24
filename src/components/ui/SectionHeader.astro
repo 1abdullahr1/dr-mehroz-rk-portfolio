@@ -1,0 +1,48 @@
+---
+export interface Props {
+	eyebrow?: string;
+	title?: string;
+	subtitle?: string;
+	level?: 1 | 2 | 3 | 4;
+	centered?: boolean;
+}
+
+const {
+	eyebrow,
+	title,
+	subtitle,
+	level = 2,
+	centered = true,
+} = Astro.props;
+
+const HeadingTag = `h${level}`;
+const hasContent = Boolean(eyebrow || title || subtitle);
+---
+
+{hasContent && (
+	<div class={`section-header ${centered ? "section-header--centered" : ""}`}>
+		{eyebrow && <p class="eyebrow" set:html={eyebrow} />}
+		{title && <HeadingTag class="section-title" set:html={title} />}
+		{subtitle && <p class="subtitle" set:html={subtitle} />}
+	</div>
+)}
+
+<style>
+	.section-header {
+		margin-bottom: 5rem;
+
+		&.section-header--centered {
+			text-align: center;
+
+			.subtitle {
+				margin-inline: auto;
+			}
+		}
+	}
+
+	.section-title {
+		color: var(--color-title);
+		font-family: var(--font-jakarta);
+		font-weight: 600;
+	}
+</style>

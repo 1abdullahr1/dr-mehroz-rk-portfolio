@@ -1,0 +1,16 @@
+{
+  "name": "dr-mehroz-rk-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Official Academic, Medical, and CCAR Executive Portfolio of Dr. Mehroz RK",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.4.0"
+  }
+}

@@ -1,0 +1,130 @@
+---
+---
+
+<button
+	class="menu-burger"
+	type="button"
+	aria-label="Open navigation menu"
+	aria-expanded="false"
+	aria-controls="header-nav"
+	data-menu-toggle
+>
+	<span aria-hidden="true"></span>
+</button>
+
+<style is:global>
+	.menu-burger {
+		z-index: 2100;
+		position: relative;
+		margin: 0 0 0 auto;
+		display: none;
+		width: 3.6rem;
+		height: 3.6rem;
+		flex-flow: column;
+		justify-content: center;
+		align-items: center;
+		padding: 0;
+		background-color: transparent;
+		border: 1px solid var(--color-border);
+		border-radius: 0.8rem;
+		cursor: pointer;
+
+		@media screen and (max-width: 1024px) {
+			display: flex;
+		}
+
+		span {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 2rem;
+			height: 0.2rem;
+			border-radius: 1rem;
+			background-color: var(--color-title);
+			transition: all 0.25s ease;
+			transform: translate(-50%, -50%);
+
+			&:before,
+			&:after {
+				position: absolute;
+				display: block;
+				width: 2rem;
+				height: 0.2rem;
+				content: "";
+				background-color: var(--color-title);
+				transition: all 0.25s ease;
+			}
+
+			&:before {
+				top: -0.6rem;
+			}
+
+			&:after {
+				top: 0.6rem;
+			}
+		}
+
+		&.menu-burger--opened {
+			border-color: var(--color-primary);
+
+			span {
+				background-color: transparent;
+
+				&:before {
+					top: 0;
+					transform: rotate(45deg);
+					background-color: var(--color-primary);
+				}
+
+				&:after {
+					top: 0;
+					transform: rotate(-45deg);
+					background-color: var(--color-primary);
+				}
+			}
+		}
+	}
+</style>
+
+<script>
+	const body = document.body;
+	const openClass = "menu-burger--opened";
+	const burger = document.querySelector(".menu-burger");
+	const nav = document.getElementById("header-nav");
+
+	const closeMenu = () => {
+		body.classList.remove("menu-open");
+		burger?.classList.remove(openClass);
+		burger?.setAttribute("aria-expanded", "false");
+		burger?.setAttribute("aria-label", "Open navigation menu");
+	};
+
+	const openMenu = () => {
+		body.classList.add("menu-open");
+		burger?.classList.add(openClass);
+		burger?.setAttribute("aria-expanded", "true");
+		burger?.setAttribute("aria-label", "Close navigation menu");
+	};
+
+	if (burger && nav) {
+		burger.addEventListener("click", () => {
+			if (burger.classList.contains(openClass)) {
+				closeMenu();
+			} else {
+				openMenu();
+			}
+		});
+
+		// Close when clicking nav links
+		const links = nav.querySelectorAll("a");
+		links.forEach((link) => {
+			link.addEventListener("click", closeMenu);
+		});
+
+		document.addEventListener("keydown", (e) => {
+			if (e.key === "Escape" && body.classList.contains("menu-open")) {
+				closeMenu();
+			}
+		});
+	}
+</script>

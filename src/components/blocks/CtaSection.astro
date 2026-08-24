@@ -1,0 +1,78 @@
+---
+import { withBase } from "@/lib/urls";
+import siteConfig from "../../siteConfig";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section background="bg-1" class="cta-block-section">
+	<div class="cta-card">
+		<div class="cta-inner">
+			<span class="eyebrow text-white">DIRECT CONSULTATION & INQUIRY</span>
+			<h2 class="text-white">Start Your Medical, Academic or Teaching Journey in China</h2>
+			<p class="cta-lead text-white">
+				Connect directly with Dr. Mehroz RK for verified medical university admissions, surgical training advice, or accredited TESOL/TEFL teaching placements across China.
+			</p>
+
+			<div class="cta-buttons">
+				<Button
+					href={siteConfig.whatsapp}
+					target="_blank"
+					rel="noopener noreferrer"
+					color="white"
+					variant="solid"
+				>
+					<Icon name="whatsapp" size="18" />
+					<span>WhatsApp +92 314 9294949</span>
+				</Button>
+				<Button href={withBase("/contact")} color="white" variant="outline">
+					<span>Send Message / Application</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.cta-block-section {
+		padding-block: 4rem;
+	}
+
+	.cta-card {
+		background-color: var(--color-primary);
+		border-radius: 2.4rem;
+		padding: clamp(4rem, 6vw, 7rem) clamp(2.4rem, 5vw, 6rem);
+		text-align: center;
+		box-shadow: 0 16px 40px -8px rgba(15, 52, 131, 0.25);
+	}
+
+	.cta-inner {
+		max-width: 78rem;
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.8rem;
+
+		h2 {
+			font-size: clamp(2.6rem, 1.2rem + 2.5vw, 3.8rem);
+			line-height: 1.2;
+		}
+	}
+
+	.cta-lead {
+		font-size: clamp(1.6rem, 1.4rem + 0.3vw, 1.8rem);
+		line-height: 1.65;
+		opacity: 0.95;
+	}
+
+	.cta-buttons {
+		display: flex;
+		gap: 1.6rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: 1.5rem;
+	}
+</style>

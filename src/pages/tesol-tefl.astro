@@ -1,0 +1,315 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+import CtaSection from "@components/blocks/CtaSection.astro";
+import { withBase } from "@/lib/urls";
+---
+
+<Layout
+	title="TESOL & TEFL Jobs China | Foreign Teacher Placement Directorship"
+	description="Official TEFL/TESOL teacher placement in China directed by Dr. Mehroz RK. High-paying teaching positions, full Z-Visa work permit assistance, free accommodation, and institutional support."
+>
+	<Section background="white">
+		<div class="page-intro">
+			<span class="eyebrow">INTERNATIONAL TEACHING DIVISION</span>
+			<h1>TESOL & TEFL Teaching Positions in China</h1>
+			<p class="subtitle">
+				Directed by Dr. Mehroz RK in collaboration with global educational coordinators like Will Harper (English Tutors International), TEFL Jobs China connects qualified native and non-native English educators with accredited schools across China.
+			</p>
+		</div>
+	</Section>
+
+	<Section background="bg-1" eyebrow="TEACHING TIERS" title="Available Teaching Institutions Across China">
+		<div class="tiers-grid">
+			<div class="tier-card card">
+				<div class="card-icon">
+					<Icon name="graduation-cap" size="24" />
+				</div>
+				<h3>Chinese Universities & Colleges</h3>
+				<p>Teach undergraduate oral English, literature, or academic writing. Light teaching schedules (14-18 hours/week) with full paid winter and summer holidays.</p>
+				<div class="tier-comp">
+					<span>Salary: 12,000 – 20,000 RMB / mo</span>
+					<span>•</span>
+					<span>Free on-campus faculty apartment</span>
+				</div>
+			</div>
+
+			<div class="tier-card card">
+				<div class="card-icon">
+					<Icon name="building" size="24" />
+				</div>
+				<h3>International & Bilingual Schools</h3>
+				<p>Teach Cambridge / IB / AP curriculum or subject-specific coursework in high-tier K-12 private institutions in Shanghai, Beijing, Shenzhen, and provincial capitals.</p>
+				<div class="tier-comp">
+					<span>Salary: 22,000 – 35,000 RMB / mo</span>
+					<span>•</span>
+					<span>Housing stipend & annual flight bonus</span>
+				</div>
+			</div>
+
+			<div class="tier-card card">
+				<div class="card-icon">
+					<Icon name="book-open" size="24" />
+				</div>
+				<h3>Public Primary & High Schools</h3>
+				<p>Standard Monday-Friday schedules, teaching conversational English to enthusiastic students with Chinese co-teachers assisting classroom management.</p>
+				<div class="tier-comp">
+					<span>Salary: 16,000 – 24,000 RMB / mo</span>
+					<span>•</span>
+					<span>Paid public holidays & health insurance</span>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="white" eyebrow="COMPENSATION" title="Standard Expat Teacher Benefits Package">
+		<div class="package-box card">
+			<div class="package-header">
+				<h3>What Every Verified Teaching Contract Includes</h3>
+				<p>All positions arranged by CCAR Global are fully compliant with the State Administration of Foreign Experts Affairs (SAFEA).</p>
+			</div>
+
+			<div class="package-list">
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>Official Work Visa (Z-Visa)</strong>
+						<p>Complete sponsorship of your Foreign Expert Work Permit and Alien Residence Permit in China.</p>
+					</div>
+				</div>
+
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>Furnished Accommodation</strong>
+						<p>Either a private modern apartment provided by the school or a generous tax-free monthly rental stipend.</p>
+					</div>
+				</div>
+
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>Annual Flight Reimbursement</strong>
+						<p>Between 6,000 to 10,000 RMB contract-completion airfare allowance.</p>
+					</div>
+				</div>
+
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>Comprehensive Medical Insurance</strong>
+						<p>Commercial health coverage for outpatient and inpatient care throughout mainland China.</p>
+					</div>
+				</div>
+
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>On-Ground Orientation & Airport Pick-Up</strong>
+						<p>Airport meet & greet, SIM card assistance, apartment lease signing, and local police registration.</p>
+					</div>
+				</div>
+
+				<div class="pack-item">
+					<Icon name="check" size="20" class="pack-icon" />
+					<div>
+						<strong>Paid Vacations & National Holidays</strong>
+						<p>Full pay during Chinese national holidays, with additional paid winter/summer breaks depending on school tier.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="bg-2" eyebrow="ELIGIBILITY CRITERIA" title="Applicant Requirements for China Z-Visa">
+		<div class="req-grid">
+			<div class="req-item card">
+				<div class="req-num">1</div>
+				<h4>Bachelor's Degree or Higher</h4>
+				<p>Graduation degree in any field, attested by the Chinese Embassy or consular jurisdiction.</p>
+			</div>
+
+			<div class="req-item card">
+				<div class="req-num">2</div>
+				<h4>120-Hour TEFL / TESOL / CELTA</h4>
+				<p>Accredited certification or at least 2 years of verifiable teaching experience.</p>
+			</div>
+
+			<div class="req-item card">
+				<div class="req-num">3</div>
+				<h4>Clean Criminal Background</h4>
+				<p>Official non-criminal record certificate from your home country police department.</p>
+			</div>
+
+			<div class="req-item card">
+				<div class="req-num">4</div>
+				<h4>Physical Examination</h4>
+				<p>Standard Foreigner Physical Examination form completed by a licensed hospital.</p>
+			</div>
+		</div>
+	</Section>
+
+	<CtaSection />
+</Layout>
+
+<style>
+	.page-intro {
+		max-width: 82rem;
+		margin-inline: auto;
+		text-align: center;
+
+		h1 {
+			font-size: clamp(3rem, 1.4rem + 3vw, 4.4rem);
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		.subtitle {
+			margin-inline: auto;
+		}
+	}
+
+	.tiers-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.tier-card {
+		padding: 3.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+
+		h3 {
+			font-size: 2.1rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.48rem;
+			color: var(--color-text);
+			line-height: 1.65;
+		}
+	}
+
+	.tier-comp {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--color-card-border);
+		margin-top: auto;
+		font-size: 1.35rem;
+		font-weight: 600;
+		color: var(--color-primary-dark);
+	}
+
+	.package-box {
+		padding: 4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	.package-header {
+		h3 {
+			font-size: 2.3rem;
+			color: var(--color-title);
+			margin-bottom: 0.6rem;
+		}
+
+		p {
+			font-size: 1.55rem;
+			color: var(--color-muted);
+		}
+	}
+
+	.package-list {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 2.6rem;
+
+		@media screen and (max-width: 768px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.pack-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.4rem;
+
+		strong {
+			display: block;
+			font-size: 1.55rem;
+			color: var(--color-title);
+			margin-bottom: 0.3rem;
+		}
+
+		p {
+			font-size: 1.42rem;
+			color: var(--color-text);
+			line-height: 1.55;
+		}
+
+		:global(.pack-icon) {
+			color: var(--color-primary);
+			margin-top: 0.2rem;
+			flex-shrink: 0;
+		}
+	}
+
+	.req-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.req-item {
+		padding: 3rem 2.4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		background-color: #ffffff;
+
+		h4 {
+			font-size: 1.8rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.42rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.req-num {
+		display: inline-flex;
+		width: 4rem;
+		height: 4rem;
+		border-radius: 1rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		font-family: var(--font-jakarta);
+		font-size: 1.8rem;
+		font-weight: 800;
+		align-items: center;
+		justify-content: center;
+	}
+</style>

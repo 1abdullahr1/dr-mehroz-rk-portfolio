@@ -1,0 +1,228 @@
+---
+import { withBase } from "@/lib/urls";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section id="ccar" background="bg-1" eyebrow="DIRECTORSHIP & RECRUITMENT" title="CCAR Global · China University Admissions & Consultancy" subtitle="Official student admissions and corporate academic advisory connecting international talent with top-tier Chinese universities.">
+	<div class="ccar-grid">
+		<div class="ccar-info">
+			<h3>Directing Global Academic Gateways</h3>
+			<p>
+				As Director of <strong>CCAR Global</strong> (China Consultants And Recruiters Corporate Limited / Center for Career Advancement & Research), Dr. Mehroz RK manages strategic admissions partnerships with prestigious institutions across the People's Republic of China.
+			</p>
+			<p>
+				In close coordination with <strong>TongHua JiaXuan Business Information Consulting Co., Ltd.</strong> (based in Jilin Province, China), CCAR provides legitimate, transparent, and comprehensive support for international scholars seeking quality medical, engineering, and postgraduate education.
+			</p>
+
+			<div class="ccar-key-points">
+				<div class="point-item">
+					<div class="point-icon"><Icon name="check" size="16" /></div>
+					<div>
+						<strong>Accredited Chinese Medical Universities</strong>
+						<p>Direct MBBS enrollment with WHO/WDOMS-recognized medical faculties taught in English medium.</p>
+					</div>
+				</div>
+				<div class="point-item">
+					<div class="point-icon"><Icon name="check" size="16" /></div>
+					<div>
+						<strong>CSC & Provincial Scholarship Guidance</strong>
+						<p>Assistance with Chinese Government Scholarships (CSC), University President Scholarships, and Jilin Provincial grants.</p>
+					</div>
+				</div>
+				<div class="point-item">
+					<div class="point-icon"><Icon name="check" size="16" /></div>
+					<div>
+						<strong>On-Ground Arrival & Settlement Support</strong>
+						<p>Airport pickups, resident permit (JW202/X1 visa) validation, campus dorm allocation, and medical checkups in China.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="ccar-actions">
+				<Button href={withBase("/ccar")} color="primary" variant="solid">
+					<span>Explore Full CCAR Programs</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+				<Button href={withBase("/contact")} color="secondary" variant="outline">
+					<span>Apply for Admission</span>
+				</Button>
+			</div>
+		</div>
+
+		<div class="ccar-cards-col">
+			<div class="program-card card">
+				<div class="program-header">
+					<span class="program-badge">Flagship</span>
+					<h4>English-Medium MBBS in China</h4>
+				</div>
+				<p>Complete 5+1 year medical curriculum recognized internationally. Clinical clerkships at top affiliated tier-3 hospitals.</p>
+				<div class="program-meta">
+					<span>Duration: 6 Years</span>
+					<span>•</span>
+					<span>Medium: English</span>
+				</div>
+			</div>
+
+			<div class="program-card card">
+				<div class="program-header">
+					<span class="program-badge">Postgraduate</span>
+					<h4>MS, MD & Master's Programs</h4>
+				</div>
+				<p>General Surgery, Internal Medicine, Pediatrics, Computer Science, Civil Engineering, and International Business (MBA).</p>
+				<div class="program-meta">
+					<span>Duration: 2-3 Years</span>
+					<span>•</span>
+					<span>English / Bilingual</span>
+				</div>
+			</div>
+
+			<div class="program-card card">
+				<div class="program-header">
+					<span class="program-badge">Consulting</span>
+					<h4>TongHua JiaXuan Consulting Jilin</h4>
+				</div>
+				<p>Local Chinese logistics, verified document verification, police registration, and academic visa compliance.</p>
+				<div class="program-meta">
+					<span>Region: Jilin Province, China</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.ccar-grid {
+		display: grid;
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 5rem;
+		align-items: start;
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+	}
+
+	.ccar-info {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+
+		h3 {
+			font-size: 2.6rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.55rem;
+			line-height: 1.7;
+			color: var(--color-text);
+
+			strong {
+				color: var(--color-title);
+				font-weight: 600;
+			}
+		}
+	}
+
+	.ccar-key-points {
+		display: flex;
+		flex-direction: column;
+		gap: 1.8rem;
+		margin-top: 1rem;
+	}
+
+	.point-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.4rem;
+
+		strong {
+			display: block;
+			font-size: 1.55rem;
+			color: var(--color-title);
+			margin-bottom: 0.3rem;
+		}
+
+		p {
+			font-size: 1.4rem;
+			color: var(--color-muted);
+			margin: 0;
+			line-height: 1.5;
+		}
+	}
+
+	.point-icon {
+		display: inline-flex;
+		width: 3.2rem;
+		height: 3.2rem;
+		border-radius: 50%;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		margin-top: 0.2rem;
+	}
+
+	.ccar-actions {
+		display: flex;
+		gap: 1.4rem;
+		flex-wrap: wrap;
+		margin-top: 1.5rem;
+	}
+
+	.ccar-cards-col {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.program-card {
+		padding: 2.4rem 2.8rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+
+		h4 {
+			font-size: 1.85rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.45rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.program-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.program-badge {
+		font-size: 1.15rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		padding: 0.3rem 0.8rem;
+		border-radius: 0.6rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary-dark);
+	}
+
+	.program-meta {
+		display: flex;
+		gap: 0.8rem;
+		font-size: 1.3rem;
+		color: var(--color-muted);
+		font-weight: 500;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--color-card-border);
+	}
+</style>

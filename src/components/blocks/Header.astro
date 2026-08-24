@@ -1,0 +1,169 @@
+---
+import { withBase } from "@/lib/urls";
+import siteConfig from "../../siteConfig";
+import Container from "@ui/Container.astro";
+import Button from "@ui/Button.astro";
+import Logo from "@ui/Logo.astro";
+import Burger from "@ui/Burger.astro";
+import Icon from "@ui/Icon.astro";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header" id="header">
+	<div class="header-inner">
+		<Logo />
+		<nav class="header-nav" id="header-nav">
+			<ul class="main-menu">
+				{
+					siteConfig.nav.main.map((item) => {
+						const isHome = item.url === "/" && currentPath === "/";
+						const isActive = isHome || (item.url !== "/" && currentPath.startsWith(item.url));
+						return (
+							<li class="main-menu__item">
+								<a
+									href={withBase(item.url)}
+									class={`main-menu__link ${isActive ? "main-menu__link--active" : ""}`}
+								>
+									{item.text}
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+
+			<div class="header-actions">
+				<Button href={withBase("/contact")} color="primary" variant="solid">
+					<span>Consultation</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+		</nav>
+		<Burger />
+	</div>
+</header>
+
+<script>
+	const header = document.getElementById("header");
+	if (header) {
+		const onScroll = () => {
+			if (window.scrollY > 20) {
+				header.classList.add("header--scrolled");
+			} else {
+				header.classList.remove("header--scrolled");
+			}
+		};
+		window.addEventListener("scroll", onScroll, { passive: true });
+		onScroll();
+	}
+</script>
+
+<style>
+	.header {
+		z-index: 2000;
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: var(--header-height);
+		background-color: #ffffff;
+		border-bottom: 1px solid var(--color-border);
+		transition: all 0.25s ease;
+	}
+
+	.header--scrolled {
+		height: 7.2rem;
+		box-shadow: 0 4px 20px -2px rgba(15, 52, 131, 0.08);
+	}
+
+	.header-inner {
+		max-width: 120rem;
+		margin-inline: auto;
+		height: 100%;
+		padding-inline: var(--section-padding-inline);
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.header-nav {
+		display: flex;
+		align-items: center;
+		gap: 3.2rem;
+
+		@media screen and (max-width: 1024px) {
+			z-index: 2050;
+			position: fixed;
+			top: 0;
+			right: 0;
+			width: 100vw;
+			height: 100dvh;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			background-color: #ffffff;
+			transform: translateX(100%);
+			visibility: hidden;
+			transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+			padding: 4rem 2rem;
+
+			body.menu-open & {
+				transform: translateX(0);
+				visibility: visible;
+			}
+		}
+	}
+
+	.main-menu {
+		display: flex;
+		align-items: center;
+		gap: 2.4rem;
+
+		@media screen and (max-width: 1024px) {
+			flex-direction: column;
+			gap: 2rem;
+			margin-bottom: 3rem;
+		}
+	}
+
+	.main-menu__link {
+		color: var(--color-title);
+		font-family: var(--font-jakarta);
+		font-size: 1.5rem;
+		font-weight: 500;
+		text-decoration: none;
+		padding: 0.8rem 0.4rem;
+		position: relative;
+		transition: color 0.2s ease;
+
+		&:hover {
+			color: var(--color-primary);
+		}
+
+		&.main-menu__link--active {
+			color: var(--color-primary);
+			font-weight: 600;
+
+			&::after {
+				content: "";
+				position: absolute;
+				bottom: 0;
+				left: 0;
+				right: 0;
+				height: 2px;
+				background-color: var(--color-primary);
+				border-radius: 2px;
+			}
+		}
+
+		@media screen and (max-width: 1024px) {
+			font-size: 2rem;
+		}
+	}
+
+	.header-actions {
+		display: flex;
+		align-items: center;
+	}
+</style>

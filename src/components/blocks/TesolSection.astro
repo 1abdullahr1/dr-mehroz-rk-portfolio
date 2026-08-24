@@ -1,0 +1,143 @@
+---
+import { withBase } from "@/lib/urls";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section id="tesol-tefl" background="white" eyebrow="TEACHING & EXPATE CAREER PLACEMENT" title="TESOL & TEFL Jobs China Directorship" subtitle="Connecting certified international teachers and language professionals with high-tier schools and educational institutes across China.">
+	<div class="tesol-grid">
+		<div class="tesol-card card">
+			<div class="tesol-icon">
+				<Icon name="book-open" size="24" />
+			</div>
+			<h4>Verified Teaching Positions</h4>
+			<p>Direct placement with accredited public schools, private international academies, and universities in major Chinese metropolitan and provincial cities.</p>
+		</div>
+
+		<div class="tesol-card card">
+			<div class="tesol-icon">
+				<Icon name="shield-check" size="24" />
+			</div>
+			<h4>Full Z-Visa & Legal Compliance</h4>
+			<p>Comprehensive assistance with Chinese Work Permits (Class A/B), non-criminal background legalization, degree authentication, and Foreign Expert Bureau approval.</p>
+		</div>
+
+		<div class="tesol-card card">
+			<div class="tesol-icon">
+				<Icon name="globe" size="24" />
+			</div>
+			<h4>International Teacher Network</h4>
+			<p>Strategic recruitment cooperation with Will Harper (English Tutors International) and global TESOL/TEFL certifying bodies for teacher readiness.</p>
+		</div>
+
+		<div class="tesol-card card">
+			<div class="tesol-icon">
+				<Icon name="user-check" size="24" />
+			</div>
+			<h4>Competitive Expat Packages</h4>
+			<p>Guaranteed contracts featuring competitive monthly stipends, paid housing allowances, flight reimbursements, health insurance, and paid holidays.</p>
+		</div>
+	</div>
+
+	<div class="tesol-action-bar">
+		<div class="tesol-action-text">
+			<h3>Are You a Certified English Teacher or Seeking Placement in China?</h3>
+			<p>Dr. Mehroz RK and the CCAR placement division review applicant CVs, verify TESOL/TEFL credentials, and arrange direct interview sessions with Chinese educational boards.</p>
+		</div>
+		<div class="tesol-action-btns">
+			<Button href={withBase("/tesol-tefl")} color="primary" variant="solid">
+				<span>TESOL Placement Guide</span>
+				<Icon name="arrow-right" size="14" />
+			</Button>
+			<Button href={withBase("/contact")} color="secondary" variant="outline">
+				<span>Submit CV for China</span>
+			</Button>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.tesol-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.tesol-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+		padding: 2.8rem;
+
+		h4 {
+			font-size: 1.85rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.45rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.tesol-icon {
+		display: inline-flex;
+		width: 4.8rem;
+		height: 4.8rem;
+		border-radius: 1.2rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+	}
+
+	.tesol-action-bar {
+		margin-top: 5rem;
+		padding: 3.6rem 4rem;
+		background-color: #f8fafc;
+		border: 1px solid var(--color-card-border);
+		border-radius: 2rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3rem;
+
+		@media screen and (max-width: 900px) {
+			flex-direction: column;
+			align-items: flex-start;
+			padding: 2.4rem;
+		}
+	}
+
+	.tesol-action-text {
+		h3 {
+			font-size: 2.1rem;
+			color: var(--color-title);
+			margin-bottom: 0.8rem;
+		}
+
+		p {
+			font-size: 1.5rem;
+			color: var(--color-text);
+			max-width: 68rem;
+			line-height: 1.6;
+		}
+	}
+
+	.tesol-action-btns {
+		display: flex;
+		gap: 1.2rem;
+		flex-wrap: wrap;
+		flex-shrink: 0;
+	}
+</style>

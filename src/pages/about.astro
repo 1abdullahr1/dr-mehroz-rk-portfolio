@@ -1,0 +1,325 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import ImageHolder from "@ui/ImageHolder.astro";
+import Icon from "@ui/Icon.astro";
+import CtaSection from "@components/blocks/CtaSection.astro";
+import { withBase } from "@/lib/urls";
+---
+
+<Layout
+	title="About Dr. Mehroz RK | Medical Background & Executive Leadership"
+	description="Learn about Dr. Mehroz RK's medical education, surgical training at Jilin University, hospital residency experience, USMLE pursuit, and CCAR Global directorship."
+>
+	<Section background="white">
+		<div class="about-hero-grid">
+			<div class="about-hero-text">
+				<span class="eyebrow">BIOGRAPHY & CREDENTIALS</span>
+				<h1>Dr. Mehroz RK</h1>
+				<p class="about-hero-role">
+					MBBS Graduate · Master of General Surgery Candidate (Jilin University) · USMLE Candidate · Director, CCAR Global & TEFL Jobs China
+				</p>
+				<p class="about-hero-lead">
+					Dr. Mehroz RK represents a distinguished nexus of clinical discipline and international education management. With hospital surgical experience and ongoing postgraduate surgical studies at one of China's premier national universities, he has simultaneously built an international bridge for students and educators seeking verified academic pathways across China.
+				</p>
+				<div class="about-quick-badges">
+					<span class="badge-tag">Jilin University, China</span>
+					<span class="badge-tag">1+ Yr Hospital Surgery</span>
+					<span class="badge-tag">USMLE Candidate</span>
+					<span class="badge-tag">CCAR Global Director</span>
+				</div>
+			</div>
+
+			<div class="about-hero-image">
+				<ImageHolder aspectRatio="4/4.5">
+					<img
+						src="/assets/profile.jpg"
+						alt="Dr. Mehroz RK"
+						width="500"
+						height="560"
+					/>
+				</ImageHolder>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="bg-1" eyebrow="CAREER NARRATIVE" title="A Rigorous Clinical Foundation & Global Vision">
+		<div class="prose-layout">
+			<div class="card prose-card">
+				<h3>Clinical Surgery & Medical Training</h3>
+				<p>
+					Following the completion of his <strong>Bachelor of Medicine, Bachelor of Surgery (MBBS)</strong>, Dr. Mehroz RK completed intensive clinical hospital surgical training spanning over one year. Working directly within active surgical departments, he participated in trauma assessments, operative room protocols, pre-operative patient optimization, and postoperative patient monitoring.
+				</p>
+				<p>
+					Recognizing the critical importance of specialized procedural mastery, Dr. Mehroz RK matriculated into the <strong>Master of Surgery (MS in General Surgery)</strong> program at <strong>Jilin University</strong> in Changchun, China. Jilin University is ranked among China's elite Double First-Class universities, providing world-class tertiary hospital clinical training, advanced laparoscopy labs, and evidence-based surgical research facilities.
+				</p>
+				<p>
+					Concurrently, he is actively engaged in systematic preparation for the <strong>United States Medical Licensing Examination (USMLE)</strong> steps, ensuring his clinical knowledge aligns with international gold standards in diagnosis, clinical genetics, pharmacology, and patient ethics.
+				</p>
+			</div>
+
+			<div class="card prose-card">
+				<h3>Directorship at CCAR Global & Cross-Border Consulting</h3>
+				<p>
+					Parallel to his clinical pursuits, Dr. Mehroz RK has established himself as a prominent educational leader serving as the <strong>Director of CCAR Global</strong> (China Consultants And Recruiters Corporate Limited / Center for Career Advancement & Research).
+				</p>
+				<p>
+					Collaborating directly with registered Chinese corporate bodies including <strong>TongHua JiaXuan Business Information Consulting Co., Ltd.</strong> (based in Jilin Province, China), CCAR facilitates transparent, compliant, and supportive university admissions for international students in English-medium MBBS, postgraduate Master's, and Engineering disciplines.
+				</p>
+				<p>
+					Furthermore, through the <strong>TESOL / TEFL Jobs China</strong> division, Dr. Mehroz RK oversees teacher recruitment, credential verification, and official Z-visa legalization for international educators placed in accredited Chinese educational institutions, partnered with global networks such as English Tutors International.
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="white" eyebrow="MILESTONES & TIMELINE" title="Education, Experience & Leadership Milestones">
+		<div class="timeline-wrap">
+			<div class="timeline-item card">
+				<div class="timeline-marker">
+					<Icon name="graduation-cap" size="20" />
+				</div>
+				<div class="timeline-content">
+					<span class="timeline-date">Present</span>
+					<h4>Master of Surgery (MS in General Surgery)</h4>
+					<p class="timeline-org">Jilin University · School of Medicine, Changchun, China</p>
+					<p>Advanced surgical residency, operative training in gastrointestinal and general surgery, oncological foundations, and clinical research at Jilin University affiliated hospitals.</p>
+				</div>
+			</div>
+
+			<div class="timeline-item card">
+				<div class="timeline-marker">
+					<Icon name="shield-check" size="20" />
+				</div>
+				<div class="timeline-content">
+					<span class="timeline-date">Current</span>
+					<h4>USMLE Pathway Preparation</h4>
+					<p class="timeline-org">International Medical Licensure Standards</p>
+					<p>Intensive preparation for USMLE examination steps covering comprehensive pathology, pharmacology, diagnostic algorithms, and evidence-based medicine.</p>
+				</div>
+			</div>
+
+			<div class="timeline-item card">
+				<div class="timeline-marker">
+					<Icon name="briefcase" size="20" />
+				</div>
+				<div class="timeline-content">
+					<span class="timeline-date">Ongoing Leadership</span>
+					<h4>Director · CCAR Global & TEFL Jobs China</h4>
+					<p class="timeline-org">China Consultants And Recruiters Corporate Ltd. & TongHua JiaXuan Consulting</p>
+					<p>Directing international student admissions to accredited Chinese medical & engineering universities, on-ground student reception in Jilin, and placement of certified foreign educators across China.</p>
+				</div>
+			</div>
+
+			<div class="timeline-item card">
+				<div class="timeline-marker">
+					<Icon name="hospital" size="20" />
+				</div>
+				<div class="timeline-content">
+					<span class="timeline-date">Post-MBBS Experience</span>
+					<h4>Hospital Surgical Clinical Practice (1+ Year)</h4>
+					<p class="timeline-org">Hospital Department of General Surgery</p>
+					<p>12+ months of inpatient surgical ward care, bedside rounds, minor surgical interventions, wound debridement, and post-operative emergency response management.</p>
+				</div>
+			</div>
+
+			<div class="timeline-item card">
+				<div class="timeline-marker">
+					<Icon name="award" size="20" />
+				</div>
+				<div class="timeline-content">
+					<span class="timeline-date">Graduation</span>
+					<h4>Bachelor of Medicine, Bachelor of Surgery (MBBS)</h4>
+					<p class="timeline-org">Medical Faculty Graduate</p>
+					<p>Comprehensive 5-year medical degree encompassing core basic medical sciences, anatomical dissection, clinical clerkships, pharmacology, pathology, and public health.</p>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<div id="disclaimer">
+		<Section background="bg-2" eyebrow="COMPLIANCE & ETHICS" title="Professional Disclaimer & Advisory Ethics">
+			<div class="card disclaimer-card">
+				<h4>Medical & Educational Advisory Standards</h4>
+				<p>
+					Educational advisory services provided under CCAR Global and TongHua JiaXuan Business Information Consulting are strictly administrative, logistical, and academic recruitment services. All university admissions and work visa issuances are subject to official approvals by relevant Chinese universities, the Ministry of Education of the PRC, and provincial Public Security Bureaus.
+				</p>
+				<p>
+					Clinical guidance provided to medical students and international graduates is for educational mentorship and licensing exam preparation guidance, and does not constitute formal clinical telemedicine or patient prescription outside of authorized hospital premises.
+				</p>
+			</div>
+		</Section>
+	</div>
+
+	<CtaSection />
+</Layout>
+
+<style>
+	.about-hero-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		gap: 5rem;
+		align-items: center;
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.about-hero-text {
+		display: flex;
+		flex-direction: column;
+		gap: 1.8rem;
+
+		h1 {
+			font-size: clamp(3.2rem, 1.5rem + 3.5vw, 4.8rem);
+			color: var(--color-title);
+		}
+	}
+
+	.about-hero-role {
+		font-size: 1.7rem;
+		font-weight: 600;
+		color: var(--color-primary-dark);
+		line-height: 1.4;
+	}
+
+	.about-hero-lead {
+		font-size: 1.65rem;
+		line-height: 1.7;
+		color: var(--color-text);
+	}
+
+	.about-quick-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 0.5rem;
+	}
+
+	.about-hero-image {
+		max-width: 44rem;
+		margin-inline: auto;
+		width: 100%;
+	}
+
+	.prose-layout {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 900px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.prose-card {
+		padding: 4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.8rem;
+
+		h3 {
+			font-size: 2.2rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.55rem;
+			line-height: 1.72;
+			color: var(--color-text);
+
+			strong {
+				color: var(--color-title);
+				font-weight: 600;
+			}
+		}
+	}
+
+	.timeline-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		max-width: 90rem;
+		margin-inline: auto;
+	}
+
+	.timeline-item {
+		display: flex;
+		align-items: flex-start;
+		gap: 2.4rem;
+		padding: 3rem 3.6rem;
+
+		@media screen and (max-width: 640px) {
+			flex-direction: column;
+			gap: 1.6rem;
+			padding: 2.4rem;
+		}
+	}
+
+	.timeline-marker {
+		display: inline-flex;
+		width: 5rem;
+		height: 5rem;
+		border-radius: 1.4rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.timeline-content {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+
+		h4 {
+			font-size: 1.9rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.5rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.timeline-date {
+		display: inline-block;
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--color-primary);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.timeline-org {
+		font-size: 1.45rem;
+		font-weight: 600;
+		color: var(--color-primary-dark) !important;
+	}
+
+	.disclaimer-card {
+		padding: 3.6rem;
+		max-width: 90rem;
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+		background-color: #ffffff;
+
+		h4 {
+			font-size: 1.9rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.45rem;
+			line-height: 1.65;
+			color: var(--color-muted);
+		}
+	}
+</style>

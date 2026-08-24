@@ -1,0 +1,300 @@
+---
+import { withBase } from "@/lib/urls";
+import siteConfig from "../../siteConfig";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import ImageHolder from "@ui/ImageHolder.astro";
+import Icon from "@ui/Icon.astro";
+---
+
+<Section class="hero-section" background="white">
+	<div class="hero-grid">
+		<div class="hero-content">
+			<div class="hero-badge">
+				<span class="badge-dot"></span>
+				<span>DIRECTOR CCAR GLOBAL · JILIN UNIVERSITY SURGERY SCHOLAR</span>
+			</div>
+
+			<h1 class="hero-title">
+				Bridging Clinical Surgery, Medical Education & Global Career Pathways.
+			</h1>
+
+			<p class="hero-subtitle">
+				<strong>Dr. Mehroz RK</strong> is an MBBS graduate currently pursuing his Master of Surgery (MS in General Surgery) at Jilin University and preparing for the USMLE. Concurrently serving as Director of <strong>CCAR Global</strong> and <strong>TEFL Jobs China</strong>, he leads premier university admissions, medical clinical guidance, and international teacher placements across China.
+			</p>
+
+			<div class="hero-actions">
+				<Button href={withBase("/contact")} color="primary" variant="solid">
+					<span>Schedule Consultation</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+				<Button href={withBase("/ccar")} color="secondary" variant="outline">
+					<span>Explore CCAR Admissions</span>
+				</Button>
+				<Button href={withBase("/medical")} color="dark" variant="ghost">
+					<span>Medical Profile</span>
+					<Icon name="chevron-right" size="14" />
+				</Button>
+			</div>
+
+			<div class="hero-metrics">
+				<div class="metric-item">
+					<div class="metric-value">1+ Yr</div>
+					<div class="metric-label">Hospital Surgical Practice</div>
+				</div>
+				<div class="metric-divider"></div>
+				<div class="metric-item">
+					<div class="metric-value">MS</div>
+					<div class="metric-label">General Surgery (Jilin Univ)</div>
+				</div>
+				<div class="metric-divider"></div>
+				<div class="metric-item">
+					<div class="metric-value">USMLE</div>
+					<div class="metric-label">Candidate Pathway</div>
+				</div>
+				<div class="metric-divider"></div>
+				<div class="metric-item">
+					<div class="metric-value">CCAR</div>
+					<div class="metric-label">Global Directorship</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="hero-media">
+			<div class="media-frame">
+				<ImageHolder class="hero-image-holder" aspectRatio="4/4.5">
+					<img
+						src="/assets/profile.jpg"
+						alt="Dr. Mehroz RK - Director of CCAR Global & General Surgery Scholar at Jilin University"
+						width="600"
+						height="675"
+						loading="eager"
+					/>
+				</ImageHolder>
+
+				<div class="hero-floating-card hero-floating-card--top">
+					<div class="floating-icon">
+						<Icon name="stethoscope" size="20" />
+					</div>
+					<div class="floating-text">
+						<div class="floating-title">Jilin University, China</div>
+						<div class="floating-sub">MS in General Surgery</div>
+					</div>
+				</div>
+
+				<div class="hero-floating-card hero-floating-card--bottom">
+					<div class="floating-icon floating-icon--gold">
+						<Icon name="briefcase" size="20" />
+					</div>
+					<div class="floating-text">
+						<div class="floating-title">Director · CCAR Global</div>
+						<div class="floating-sub">TESOL & University Admissions</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</Section>
+
+<style>
+	.hero-section {
+		padding-top: calc(var(--header-height) * 0.4);
+		padding-bottom: 6rem;
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: 5rem;
+		align-items: center;
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+			gap: 4rem;
+		}
+	}
+
+	.hero-content {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+
+	.hero-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.6rem 1.4rem;
+		border-radius: 3rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary-dark);
+		font-family: var(--font-jakarta);
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		width: fit-content;
+		border: 1px solid rgba(29, 84, 199, 0.15);
+	}
+
+	.badge-dot {
+		width: 0.8rem;
+		height: 0.8rem;
+		border-radius: 50%;
+		background-color: var(--color-primary);
+	}
+
+	.hero-title {
+		font-size: clamp(3.2rem, 1.5rem + 3.8vw, 4.8rem);
+		line-height: 1.15;
+		color: var(--color-title);
+		font-weight: 700;
+		letter-spacing: -0.025em;
+	}
+
+	.hero-subtitle {
+		font-size: clamp(1.6rem, 1.4rem + 0.3vw, 1.8rem);
+		line-height: 1.65;
+		color: var(--color-text);
+
+		strong {
+			color: var(--color-title);
+			font-weight: 600;
+		}
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.4rem;
+		margin-top: 0.5rem;
+		align-items: center;
+	}
+
+	.hero-metrics {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		margin-top: 2rem;
+		padding: 2rem 2.4rem;
+		background-color: #f8fafc;
+		border: 1px solid var(--color-card-border);
+		border-radius: 1.6rem;
+		flex-wrap: wrap;
+
+		@media screen and (max-width: 640px) {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 1.6rem;
+		}
+	}
+
+	.metric-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+	}
+
+	.metric-value {
+		font-family: var(--font-jakarta);
+		font-size: 2.2rem;
+		font-weight: 700;
+		color: var(--color-primary-dark);
+		line-height: 1;
+	}
+
+	.metric-label {
+		font-size: 1.25rem;
+		color: var(--color-muted);
+		font-weight: 500;
+	}
+
+	.metric-divider {
+		width: 1px;
+		height: 3.6rem;
+		background-color: var(--color-card-border);
+
+		@media screen and (max-width: 640px) {
+			display: none;
+		}
+	}
+
+	.hero-media {
+		position: relative;
+	}
+
+	.media-frame {
+		position: relative;
+		max-width: 48rem;
+		margin-inline: auto;
+	}
+
+	.hero-image-holder {
+		max-height: 54rem;
+	}
+
+	.hero-floating-card {
+		position: absolute;
+		display: flex;
+		align-items: center;
+		gap: 1.2rem;
+		padding: 1.2rem 1.8rem;
+		background-color: #ffffff;
+		border-radius: 1.4rem;
+		border: 1px solid var(--color-card-border);
+		box-shadow: 0 10px 25px -4px rgba(15, 52, 131, 0.15);
+		z-index: 10;
+		backdrop-filter: blur(8px);
+
+		&.hero-floating-card--top {
+			top: 2rem;
+			left: -2rem;
+
+			@media screen and (max-width: 768px) {
+				left: 1rem;
+				top: 1rem;
+			}
+		}
+
+		&.hero-floating-card--bottom {
+			bottom: 2rem;
+			right: -2rem;
+
+			@media screen and (max-width: 768px) {
+				right: 1rem;
+				bottom: 1rem;
+			}
+		}
+	}
+
+	.floating-icon {
+		display: inline-flex;
+		width: 4rem;
+		height: 4rem;
+		align-items: center;
+		justify-content: center;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		border-radius: 1rem;
+		flex-shrink: 0;
+
+		&.floating-icon--gold {
+			background-color: #fef3c7;
+			color: #b45309;
+		}
+	}
+
+	.floating-title {
+		font-family: var(--font-jakarta);
+		font-size: 1.35rem;
+		font-weight: 700;
+		color: var(--color-title);
+		line-height: 1.2;
+	}
+
+	.floating-sub {
+		font-size: 1.2rem;
+		color: var(--color-muted);
+		line-height: 1.2;
+		margin-top: 0.2rem;
+	}
+</style>

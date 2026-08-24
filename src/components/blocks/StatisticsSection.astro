@@ -1,0 +1,105 @@
+---
+import Section from "@ui/Section.astro";
+import Icon from "@ui/Icon.astro";
+
+const stats = [
+	{
+		number: "1+ Year",
+		title: "Hospital Surgical Training",
+		desc: "Intensive operative, trauma triage, and clinical ward surgical experience in hospital departments.",
+		icon: "hospital",
+	},
+	{
+		number: "MS Surg",
+		title: "Jilin University Scholar",
+		desc: "Enrolled in Master of General Surgery at Jilin University, one of China's top medical faculties.",
+		icon: "graduation-cap",
+	},
+	{
+		number: "USMLE",
+		title: "Licensing Examination Prep",
+		desc: "Active preparation for United States Medical Licensing Examination steps and global credentials.",
+		icon: "shield-check",
+	},
+	{
+		number: "CCAR",
+		title: "Global Directorship",
+		desc: "Leading university admissions, student logistics, and TESOL/TEFL placement operations in China.",
+		icon: "globe",
+	},
+];
+---
+
+<Section background="white">
+	<div class="stats-grid">
+		{
+			stats.map((stat) => (
+				<div class="stat-card card">
+					<div class="stat-icon-wrap">
+						<Icon name={stat.icon} size="24" />
+					</div>
+					<div class="stat-number">{stat.number}</div>
+					<h4 class="stat-title">{stat.title}</h4>
+					<p class="stat-desc">{stat.desc}</p>
+				</div>
+			))
+		}
+	</div>
+</Section>
+
+<style>
+	.stats-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.stat-card {
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		padding: 3rem 2.4rem;
+		border-radius: 1.8rem;
+		text-align: left;
+	}
+
+	.stat-icon-wrap {
+		display: inline-flex;
+		width: 4.8rem;
+		height: 4.8rem;
+		border-radius: 1.2rem;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary);
+		align-items: center;
+		justify-content: center;
+	}
+
+	.stat-number {
+		font-family: var(--font-jakarta);
+		font-size: 2.8rem;
+		font-weight: 800;
+		color: var(--color-primary-dark);
+		line-height: 1.1;
+		margin-top: 0.4rem;
+	}
+
+	.stat-title {
+		font-size: 1.7rem;
+		color: var(--color-title);
+		font-weight: 700;
+	}
+
+	.stat-desc {
+		font-size: 1.4rem;
+		color: var(--color-muted);
+		line-height: 1.55;
+	}
+</style>

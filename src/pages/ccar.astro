@@ -1,0 +1,290 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@ui/Section.astro";
+import Button from "@ui/Button.astro";
+import Icon from "@ui/Icon.astro";
+import CtaSection from "@components/blocks/CtaSection.astro";
+import { withBase } from "@/lib/urls";
+---
+
+<Layout
+	title="CCAR Global · China University Admissions & Consultancy | Dr. Mehroz RK"
+	description="Official admissions portal for CCAR Global led by Dr. Mehroz RK. Study English-medium MBBS, Master's, PhD, and Engineering programs in top Chinese universities with full on-ground support."
+>
+	<Section background="white">
+		<div class="page-intro">
+			<span class="eyebrow">INTERNATIONAL EDUCATION DIRECTERSHIP</span>
+			<h1>CCAR Global & China University Admissions</h1>
+			<p class="subtitle">
+				China Consultants And Recruiters Corporate Limited (CCAR Global), directed by Dr. Mehroz RK in partnership with TongHua JiaXuan Business Information Consulting Co., Ltd. (Jilin Province), is the premier gateway for international admissions across the People's Republic of China.
+			</p>
+		</div>
+	</Section>
+
+	<Section background="bg-1" eyebrow="OUR REPUTATION" title="Why Choose CCAR Global for China Admissions?">
+		<div class="benefits-grid">
+			<div class="benefit-card card">
+				<div class="card-icon">
+					<Icon name="shield-check" size="24" />
+				</div>
+				<h4>Registered Chinese Corporate Partner</h4>
+				<p>Operated in formal conjunction with <strong>TongHua JiaXuan Business Information Consulting Co., Ltd.</strong> located in Jilin Province, providing 100% legal on-ground representation.</p>
+			</div>
+
+			<div class="benefit-card card">
+				<div class="card-icon">
+					<Icon name="stethoscope" size="24" />
+				</div>
+				<h4>Doctor-Led Medical Guidance</h4>
+				<p>Dr. Mehroz RK evaluates academic transcripts and guides prospective medical students into WHO, PMDC, and international medical board recognized institutions.</p>
+			</div>
+
+			<div class="benefit-card card">
+				<div class="card-icon">
+					<Icon name="building" size="24" />
+				</div>
+				<h4>Direct University Affiliations</h4>
+				<p>Established relations with top National Key, Double First-Class, and provincial universities across Jilin, Liaoning, Shandong, Jiangsu, and Guangdong provinces.</p>
+			</div>
+
+			<div class="benefit-card card">
+				<div class="card-icon">
+					<Icon name="users" size="24" />
+				</div>
+				<h4>Complete On-Ground Custody</h4>
+				<p>From airport pickup in Changchun, Beijing, or Shanghai to campus dorm allocation, bank account opening, and residence permit validation.</p>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="white" eyebrow="DEGREE OFFERINGS" title="Featured Academic Programs in China">
+		<div class="programs-grid">
+			<div class="program-item card card--interactive">
+				<div class="item-badge">Most Popular</div>
+				<h3>English-Medium MBBS</h3>
+				<p class="program-desc">Comprehensive 6-year medical degree (5 years academic + 1 year hospital internship). Entirely taught in English with clinical clerkships at top Tier-A university hospitals.</p>
+				<ul class="program-specs">
+					<li><strong>Tuition Range:</strong> 25,000 – 42,000 RMB / year</li>
+					<li><strong>Intake:</strong> Autumn (September) & Spring (March)</li>
+					<li><strong>Recognition:</strong> WHO, WDOMS, ECFMG (USMLE), GMC</li>
+				</ul>
+				<Button href={withBase("/contact")} color="primary" variant="solid" class="program-btn">
+					<span>Apply for MBBS</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+
+			<div class="program-item card card--interactive">
+				<div class="item-badge">Postgraduate</div>
+				<h3>Master of Surgery & Clinical Medicine (MS / MD)</h3>
+				<p class="program-desc">Clinical specialty training in General Surgery, Orthopedics, Cardiology, Pediatrics, Obstetrics, and Radiology under renowned Chinese medical professors.</p>
+				<ul class="program-specs">
+					<li><strong>Duration:</strong> 3 Years</li>
+					<li><strong>Eligibility:</strong> Valid MBBS Degree + Academic Transcripts</li>
+					<li><strong>Scholarships:</strong> University & CSC Grants Available</li>
+				</ul>
+				<Button href={withBase("/contact")} color="secondary" variant="solid" class="program-btn">
+					<span>Apply for MS/MD</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+
+			<div class="program-item card card--interactive">
+				<div class="item-badge">Engineering & IT</div>
+				<h3>Engineering & Computer Science (BSc / MSc / PhD)</h3>
+				<p class="program-desc">Programs in Artificial Intelligence, Software Engineering, Civil Engineering, Mechanical Engineering, and International Business Administration (MBA).</p>
+				<ul class="program-specs">
+					<li><strong>Duration:</strong> 4 Years (Undergraduate) / 2-3 Years (Postgraduate)</li>
+					<li><strong>Medium:</strong> English Medium Instruction</li>
+					<li><strong>Lab Access:</strong> State Key Laboratories in China</li>
+				</ul>
+				<Button href={withBase("/contact")} color="primary" variant="outline" class="program-btn">
+					<span>Apply for Engineering</span>
+					<Icon name="arrow-right" size="14" />
+				</Button>
+			</div>
+		</div>
+	</Section>
+
+	<Section background="bg-2" eyebrow="THE ROADMAP" title="Step-by-Step Admissions Procedure">
+		<div class="steps-grid">
+			<div class="step-card card">
+				<div class="step-num">01</div>
+				<h4>Document Assessment</h4>
+				<p>Submit your high school or university transcripts, passport copy, and CV for pre-qualification verification by CCAR advisors.</p>
+			</div>
+
+			<div class="step-card card">
+				<div class="step-num">02</div>
+				<h4>Admission Notice</h4>
+				<p>Upon evaluation, official University Admission Notice is secured from the chosen Chinese university faculty.</p>
+			</div>
+
+			<div class="step-card card">
+				<div class="step-num">03</div>
+				<h4>Visa JW202 Issuance</h4>
+				<p>Ministry of Education of China issues the JW202/DQ form for your official X1 student study visa application.</p>
+			</div>
+
+			<div class="step-card card">
+				<div class="step-num">04</div>
+				<h4>Flight & Reception</h4>
+				<p>Airport arrival reception in China by CCAR on-ground staff, campus transportation, and dormitory onboarding.</p>
+			</div>
+		</div>
+	</Section>
+
+	<CtaSection />
+</Layout>
+
+<style>
+	.page-intro {
+		max-width: 84rem;
+		margin-inline: auto;
+		text-align: center;
+
+		h1 {
+			font-size: clamp(3rem, 1.4rem + 3vw, 4.4rem);
+			color: var(--color-title);
+			margin-top: 0.5rem;
+		}
+
+		.subtitle {
+			margin-inline: auto;
+		}
+	}
+
+	.benefits-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.benefit-card {
+		padding: 2.8rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.4rem;
+
+		h4 {
+			font-size: 1.8rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.45rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.programs-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.program-item {
+		padding: 3.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.6rem;
+		position: relative;
+
+		h3 {
+			font-size: 2.2rem;
+			color: var(--color-title);
+		}
+	}
+
+	.item-badge {
+		align-self: flex-start;
+		font-size: 1.2rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		background-color: var(--color-primary-alpha);
+		color: var(--color-primary-dark);
+		padding: 0.4rem 1rem;
+		border-radius: 0.8rem;
+	}
+
+	.program-desc {
+		font-size: 1.48rem;
+		color: var(--color-text);
+		line-height: 1.65;
+	}
+
+	.program-specs {
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+		padding: 1.6rem 0;
+		border-top: 1px solid var(--color-card-border);
+		border-bottom: 1px solid var(--color-card-border);
+		margin-top: auto;
+		font-size: 1.4rem;
+		color: var(--color-title);
+
+		strong {
+			color: var(--color-primary-dark);
+		}
+	}
+
+	.program-btn {
+		margin-top: 0.5rem;
+	}
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--global-gap);
+
+		@media screen and (max-width: 1024px) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		@media screen and (max-width: 640px) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.step-card {
+		padding: 3rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+		background-color: #ffffff;
+
+		h4 {
+			font-size: 1.85rem;
+			color: var(--color-title);
+		}
+
+		p {
+			font-size: 1.45rem;
+			color: var(--color-text);
+			line-height: 1.6;
+		}
+	}
+
+	.step-num {
+		font-family: var(--font-jakarta);
+		font-size: 2.8rem;
+		font-weight: 800;
+		color: var(--color-primary);
+		line-height: 1;
+	}
+</style>
