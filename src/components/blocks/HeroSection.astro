@@ -62,12 +62,13 @@ import Icon from "@ui/Icon.astro";
 
 		<div class="hero-media">
 			<div class="media-frame">
-				<ImageHolder class="hero-image-holder" aspectRatio="4/4.5">
+				<ImageHolder class="hero-image-holder" aspectRatio="1/1">
 					<img
 						src="/assets/profile.jpg"
 						alt="Dr. Mehroz RK - Director of CCAR Global & General Surgery Scholar at Jilin University"
-						width="600"
-						height="675"
+						class="hero-profile-img"
+						width="449"
+						height="449"
 						loading="eager"
 					/>
 				</ImageHolder>
@@ -98,7 +99,7 @@ import Icon from "@ui/Icon.astro";
 
 <style>
 	.hero-section {
-		padding-top: calc(var(--header-height) * 0.4);
+		padding-top: calc(var(--header-height) * 0.35);
 		padding-bottom: 6rem;
 	}
 
@@ -220,16 +221,32 @@ import Icon from "@ui/Icon.astro";
 
 	.hero-media {
 		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
 	}
 
 	.media-frame {
 		position: relative;
-		max-width: 48rem;
+		width: 100%;
+		max-width: 44rem;
 		margin-inline: auto;
 	}
 
 	.hero-image-holder {
-		max-height: 54rem;
+		width: 100%;
+		aspect-ratio: 1 / 1;
+		border-radius: 2.4rem;
+	}
+
+	.hero-profile-img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		object-position: center 15%;
+		border-radius: 2.4rem;
 	}
 
 	.hero-floating-card {
@@ -246,22 +263,22 @@ import Icon from "@ui/Icon.astro";
 		backdrop-filter: blur(8px);
 
 		&.hero-floating-card--top {
-			top: 2rem;
-			left: -2rem;
+			top: -1.2rem;
+			left: -1.6rem;
 
 			@media screen and (max-width: 768px) {
-				left: 1rem;
-				top: 1rem;
+				left: 0.5rem;
+				top: 0.5rem;
 			}
 		}
 
 		&.hero-floating-card--bottom {
-			bottom: 2rem;
-			right: -2rem;
+			bottom: -1.2rem;
+			right: -1.6rem;
 
 			@media screen and (max-width: 768px) {
-				right: 1rem;
-				bottom: 1rem;
+				right: 0.5rem;
+				bottom: 0.5rem;
 			}
 		}
 	}
@@ -289,6 +306,7 @@ import Icon from "@ui/Icon.astro";
 		font-weight: 700;
 		color: var(--color-title);
 		line-height: 1.2;
+		white-space: nowrap;
 	}
 
 	.floating-sub {
@@ -296,5 +314,6 @@ import Icon from "@ui/Icon.astro";
 		color: var(--color-muted);
 		line-height: 1.2;
 		margin-top: 0.2rem;
+		white-space: nowrap;
 	}
 </style>

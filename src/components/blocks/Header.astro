@@ -1,7 +1,6 @@
 ---
 import { withBase } from "@/lib/urls";
 import siteConfig from "../../siteConfig";
-import Container from "@ui/Container.astro";
 import Button from "@ui/Button.astro";
 import Logo from "@ui/Logo.astro";
 import Burger from "@ui/Burger.astro";
@@ -12,12 +11,15 @@ const currentPath = Astro.url.pathname;
 
 <header class="header" id="header">
 	<div class="header-inner">
-		<Logo />
-		<nav class="header-nav" id="header-nav">
+		<div class="header-brand">
+			<Logo />
+		</div>
+
+		<nav class="header-nav" id="header-nav" aria-label="Main Navigation">
 			<ul class="main-menu">
 				{
 					siteConfig.nav.main.map((item) => {
-						const isHome = item.url === "/" && currentPath === "/";
+						const isHome = item.url === "/" && (currentPath === "/" || currentPath === "");
 						const isActive = isHome || (item.url !== "/" && currentPath.startsWith(item.url));
 						return (
 							<li class="main-menu__item">
@@ -34,12 +36,13 @@ const currentPath = Astro.url.pathname;
 			</ul>
 
 			<div class="header-actions">
-				<Button href={withBase("/contact")} color="primary" variant="solid">
+				<Button href={withBase("/contact")} color="primary" variant="solid" class="header-cta-btn">
 					<span>Consultation</span>
 					<Icon name="arrow-right" size="14" />
 				</Button>
 			</div>
 		</nav>
+
 		<Burger />
 	</div>
 </header>
@@ -48,7 +51,7 @@ const currentPath = Astro.url.pathname;
 	const header = document.getElementById("header");
 	if (header) {
 		const onScroll = () => {
-			if (window.scrollY > 20) {
+			if (window.scrollY > 15) {
 				header.classList.add("header--scrolled");
 			} else {
 				header.classList.remove("header--scrolled");
@@ -69,30 +72,38 @@ const currentPath = Astro.url.pathname;
 		height: var(--header-height);
 		background-color: #ffffff;
 		border-bottom: 1px solid var(--color-border);
-		transition: all 0.25s ease;
+		transition: height 0.25s ease, box-shadow 0.25s ease;
 	}
 
 	.header--scrolled {
-		height: 7.2rem;
+		--header-height: 7rem;
 		box-shadow: 0 4px 20px -2px rgba(15, 52, 131, 0.08);
 	}
 
 	.header-inner {
-		max-width: 120rem;
+		max-width: 132rem;
 		margin-inline: auto;
 		height: 100%;
-		padding-inline: var(--section-padding-inline);
+		padding-inline: clamp(1.6rem, 2.5vw, 3.2rem);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 2rem;
+	}
+
+	.header-brand {
+		flex-shrink: 0;
+		white-space: nowrap;
 	}
 
 	.header-nav {
 		display: flex;
 		align-items: center;
-		gap: 3.2rem;
+		gap: 2.4rem;
+		flex-grow: 1;
+		justify-content: flex-end;
 
-		@media screen and (max-width: 1024px) {
+		@media screen and (max-width: 1120px) {
 			z-index: 2050;
 			position: fixed;
 			top: 0;
@@ -105,7 +116,7 @@ const currentPath = Astro.url.pathname;
 			background-color: #ffffff;
 			transform: translateX(100%);
 			visibility: hidden;
-			transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+			transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s ease;
 			padding: 4rem 2rem;
 
 			body.menu-open & {
@@ -118,52 +129,64 @@ const currentPath = Astro.url.pathname;
 	.main-menu {
 		display: flex;
 		align-items: center;
-		gap: 2.4rem;
+		gap: 0.4rem;
+		margin-inline: auto;
 
-		@media screen and (max-width: 1024px) {
+		@media screen and (max-width: 1120px) {
 			flex-direction: column;
-			gap: 2rem;
+			gap: 1.6rem;
 			margin-bottom: 3rem;
+			margin-inline: 0;
 		}
 	}
 
+	.main-menu__item {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+
 	.main-menu__link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		white-space: nowrap;
 		color: var(--color-title);
 		font-family: var(--font-jakarta);
-		font-size: 1.5rem;
+		font-size: 1.45rem;
 		font-weight: 500;
 		text-decoration: none;
-		padding: 0.8rem 0.4rem;
-		position: relative;
-		transition: color 0.2s ease;
+		padding: 0.8rem 1.4rem;
+		border-radius: 2rem;
+		transition: all 0.2s ease;
 
 		&:hover {
 			color: var(--color-primary);
+			background-color: var(--color-primary-alpha);
 		}
 
 		&.main-menu__link--active {
-			color: var(--color-primary);
-			font-weight: 600;
-
-			&::after {
-				content: "";
-				position: absolute;
-				bottom: 0;
-				left: 0;
-				right: 0;
-				height: 2px;
-				background-color: var(--color-primary);
-				border-radius: 2px;
-			}
+			color: var(--color-primary-dark);
+			background-color: var(--color-primary-alpha);
+			font-weight: 700;
 		}
 
-		@media screen and (max-width: 1024px) {
-			font-size: 2rem;
+		@media screen and (max-width: 1120px) {
+			font-size: 1.9rem;
+			padding: 1rem 2.4rem;
 		}
 	}
 
 	.header-actions {
 		display: flex;
 		align-items: center;
+		flex-shrink: 0;
+
+		:global(.header-cta-btn) {
+			white-space: nowrap;
+			padding: 1rem 2.2rem;
+			min-height: 4.2rem;
+			font-size: 1.4rem;
+		}
 	}
 </style>

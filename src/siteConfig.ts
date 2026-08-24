@@ -54,9 +54,9 @@ const siteConfig: SiteConfig = {
 		main: [
 			{ text: "Home", url: "/" },
 			{ text: "About", url: "/about" },
-			{ text: "Medical & Surgery", url: "/medical" },
-			{ text: "CCAR Admissions", url: "/ccar" },
-			{ text: "TESOL / TEFL China", url: "/tesol-tefl" },
+			{ text: "Medical", url: "/medical" },
+			{ text: "CCAR Global", url: "/ccar" },
+			{ text: "TEFL China", url: "/tesol-tefl" },
 			{ text: "Endorsements", url: "/endorsements" },
 			{ text: "Contact", url: "/contact" },
 		],
